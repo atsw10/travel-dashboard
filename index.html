@@ -87,7 +87,7 @@ header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}hea
 #details{flex-wrap:wrap;font-size:14px;margin:0 8px 20px;padding:12px;gap:10px;border-radius:14px}#details .pic{width:54px}#intro b{font-size:17px}#meta{width:100%;border:none;padding:0}#directions{font-size:16px;width:100%;text-align:center;padding:10px}
 }
 @media(orientation:landscape) and (max-width:950px){header{height:6vw}header button,#details,#directions,#wood{font-size:1.8vw}#route button{font-size:1.9vw}#wood{line-height:1.25}#tour{display:grid;grid-template-rows:auto auto auto auto}#switch{padding:.5vw 0}#route{padding:.3vw 3% .6vw}#route .pic{width:6vw}#route button:not(:last-child):before,#route button:not(:last-child):after{top:3.4vw}#view{height:23vw;background-size:100% 230%;background-position:top}#details{padding:.6vw 1vw}#switch .arrow{width:5vw;height:5vw}}
-#view{background-image:url(scenes.png);height:32.65vw;background-size:100% auto;background-position:center var(--pos,0%);background-repeat:no-repeat}
+#view{background-image:var(--season-art);height:32.65vw;background-size:100% auto;background-position:center var(--pos,0%);background-repeat:no-repeat}
 #wood{left:2%;width:16%;bottom:16%}
 #wood:after{height:4.8vw}
 #sceneType{display:block;width:100%;padding:10px;font:inherit;background:white;border:1px solid #ccc;border-radius:12px}
@@ -97,6 +97,12 @@ header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}hea
  #wood b{max-width:52%;font-size:14px}
  #wood:after{display:none}
 }
+#prefs{flex-wrap:wrap;justify-content:flex-start;gap:10px 24px}
+#season{display:block;font:inherit;padding:10px;border-radius:12px;border:1px solid #ccc;background:white;color:inherit}
+.corner{background-image:var(--season-art)}
+#tour[data-season=winter]{background:linear-gradient(#f8fcff,#d9ecfc)}
+#tour[data-season=spring]{background:linear-gradient(#fffafa,#ffe7ee)}
+#tour[data-season=summer]{background:linear-gradient(#fffeee,#e8f6da)}
 </style>
 <header><b><svg viewBox="0 0 80 32"><path fill="currentColor" d="M0 30 17 13 22 17 37 0 51 17 59 10 80 30 59 19 54 22 49 20 52 28 37 15 31 22 28 17 15 29 18 21Z"/></svg>Travel Companion</b>
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
@@ -105,7 +111,7 @@ header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}hea
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
 <div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
-<div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><small>布魯塞爾時間　<b id="clock"></b><br>示例行程可自由修改</small></section><b id="summary"></b>
+<div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><label>四季插畫<select id="season"><option value="auto">跟行程日期</option><option value="spring">🌸 春天微雨</option><option value="summer">☀️ 夏日晴天</option><option value="autumn">🍁 秋風紅葉</option><option value="winter">❄️ 冬夜飄雪</option></select></label><small id="weather"></small><small>布魯塞爾時間　<b id="clock"></b><br>示例行程可自由修改</small></section><b id="summary"></b>
 <nav id="days" aria-label="每日行程"></nav>
 <main><div><section><h2 id="city"></h2><button class="primary" onclick="edit()">＋ 新增行程</button></section>
 <div id="list"></div>
@@ -152,6 +158,9 @@ function picture(node,n){
  node.style.setProperty('--x',n%6*20+'%')
  node.style.setProperty('--y',n<6?'59.3%':'96.8%')
 }
+$('season').value=trip.season||'auto'
+$('season').onchange=()=>{trip.season=$('season').value;save()}
+const themes={spring:['🌸','春天微雨'],summer:['☀️','夏日晴天'],autumn:['🍁','秋風紅葉'],winter:['❄️','冬夜飄雪']}
 function sceneFor([time,name,place,type]){
  if(['walk','meal','ride'].includes(type))return type
  const text=name+' '+place
@@ -163,12 +172,18 @@ function showTour(city,items){
  const scene=items.length?sceneFor(items[selected]||items[0]):'walk'
  $('view').dataset.scene=scene
  $('view').style.setProperty('--pos',{walk:'0%',meal:'49.85%',ride:'100%'}[scene])
- $('view').setAttribute('aria-label','男仔同白兔、女仔同哥基一齊'+{walk:'遊覽',meal:'坐低食飯',ride:'坐過山車'}[scene])
+ $('view').setAttribute('aria-label','男仔同戴禮帽嘅灰啡兔、女仔同杏色貴婦狗一齊'+{walk:'遊覽',meal:'坐低食飯',ride:'坐過山車'}[scene])
  if(prevDay!==day||selected>=items.length)selected=0
  prevDay=day
  const date=new Date(trip.start+'T12:00')
  date.setDate(date.getDate()+day)
- $('date').textContent='▦　Day '+(day+1)+(trip.start?' · '+date.toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short'}):'')+' — '+city+' 🍁'
+ const month=trip.start?date.getMonth()+1:Number(new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Europe/Brussels'}).format(new Date()))
+ const season=trip.season in themes?trip.season:['winter','spring','summer','autumn'][Math.floor(month%12/3)]
+ const weather=themes[season]
+ $('tour').dataset.season=season
+ $('tour').style.setProperty('--season-art','url('+season+'-pets.webp)')
+ $('weather').textContent=weather[1]+' · 插畫效果，非即時天氣'+(!trip.start&&$('season').value==='auto'?'（按比利時當月）':'')
+ $('date').textContent='▦　Day '+(day+1)+(trip.start?' · '+date.toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short'}):'')+' — '+city+' '+weather[0]
  const route=$('route')
  route.replaceChildren()
  $('details').hidden=!items.length

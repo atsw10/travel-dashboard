@@ -48,6 +48,16 @@ with sync_playwright() as pw:
         page.once('dialog',lambda d:d.accept())
         page.click('#removeItem')
         assert page.locator('article').count()==4
+        page.fill('#start','2026-11-30')
+        page.click('nav button:first-child')
+        assert page.get_attribute('#tour','data-season')=='autumn'
+        page.click('button[aria-label=下一日]')
+        assert page.get_attribute('#tour','data-season')=='winter'
+        for theme in ['spring','summer','autumn','winter']:
+            page.select_option('#season',theme)
+            assert theme+'-pets.webp' in page.eval_on_selector('#view','el=>getComputedStyle(el).backgroundImage')
+        page.reload()
+        assert page.input_value('#season')=='winter'
         page.close()
         print(w,h,'passed')
     browser.close()
