@@ -10,7 +10,14 @@ with sync_playwright() as pw:
         page=browser.new_page(viewport=dict(width=w,height=h))
         page.set_default_timeout(2000)
         page.goto(f'http://127.0.0.1:{server.server_port}/')
+        assert page.inner_text("#date").find("Day 1")>=0
+        assert page.eval_on_selector("#switch","el=>getComputedStyle(el).transform")=="none"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.click("#route button:nth-child(2)")
+        assert page.inner_text("#intro b")=="皇家聖休伯特拱廊"
+        assert "Galeries" in page.get_attribute("#directions","href")
+        page.click("button[aria-label=下一日]")
+        assert "布魯日" in page.inner_text("#date")
         page.click('nav button:last-child')
         assert page.inner_text('#city')=='安特衛普'
         page.click('#pack input')
@@ -20,6 +27,11 @@ with sync_playwright() as pw:
         page.click('form .primary')
         page.reload()
         assert page.is_checked('#pack input')
+        page.click("#route button:nth-child(2)")
+        assert page.inner_text("#intro b")=="皇家聖休伯特拱廊"
+        assert "Galeries" in page.get_attribute("#directions","href")
+        page.click("button[aria-label=下一日]")
+        assert "布魯日" in page.inner_text("#date")
         page.click('nav button:last-child')
         assert page.inner_text('article b')=='測試'
         page.click('article button')

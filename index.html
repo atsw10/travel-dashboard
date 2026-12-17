@@ -45,20 +45,57 @@ footer{margin-top:20px}
 @media(max-width:500px){svg{max-width:73%;width:73%;right:-11%}.hero{padding-bottom:92px}nav{padding-top:12px}section{margin:12px 0}time{font-size:14px}header{letter-spacing:0}}
 @media(orientation:landscape) and (max-height:500px){.hero{padding:12px 4%}h1{font-size:42px;margin:2px 0}svg{width:auto;height:100%;max-width:61%}header,section{margin:8px 0}nav{padding:8px 0}}
 </style>
-<header><b><i></i>旅行手帳</b><small>布魯塞爾時間　<b id="clock"></b></small></header>
-<div class="hero">
-<svg viewBox="0 0 560 240" aria-hidden="true">
-<circle cx="345" cy="111" r="86" fill="#ffcc70"/>
-<path d="M94 80q10 -3 15 5q4 -10 15 -10M141 51q8 0 11 5q4 -8 12 -7M418 39q9 -1 14 6q3 -9 13 -9" fill="none" stroke="#205651" stroke-width="3"/>
-<path fill="#37716a" d="M226 190V75h-6l15 -29 7 -42 8 42 15 29h-6v115"/>
-<circle cx="242" cy="86" r="10" fill="#fff2ce"/>
-<path d="M242 79v7l6 2" stroke="#244" fill="none" stroke-width="2"/>
-<g id="houses"></g>
-<path fill="#70b3b1" d="M0 240Q100 180 300 185H560V240"/>
-<path fill="#214f4f" fill-rule="evenodd" d="M82 205Q310 150 560 180v27H82M230 207C230 165 360 165 360 207M390 207C390 170 510 170 510 207"/>
-<path stroke="#e3f2dc" stroke-width="3" d="M119 220h68m28 9h45m42 -13h84m55 13h63m-75 -15h36"/>
-</svg>
-<div><strong>比利時之旅</strong><h1>Belgium</h1><b id="summary"></b></div></div>
+<style>
+body{width:100%;background:#fff6e7;color:#30201c;font-family:Arial,system-ui,sans-serif}
+header{margin:0;background:#382e2c;color:#fff8ed;padding:0 2%;height:5vw;font-size:2.1vw;letter-spacing:0;gap:1vw}
+header b{margin-right:auto}header button{background:none;font-size:1.35vw;font-weight:400;padding:0 .7em;min-height:0}
+header svg{position:static;width:5.6vw;height:auto;vertical-align:middle;margin-right:1vw}
+#tour{position:relative;overflow:hidden;background:linear-gradient(#fff9ee,#faedd9)}
+.corner{position:absolute;top:0;left:0;width:17%;height:18vw;pointer-events:none;background:url(autumn.png) left top/590% auto;clip-path:polygon(0 0,100% 0,87% 9%,92% 14%,73% 13%,80% 23%,60% 19%,64% 31%,47% 28%,49% 41%,33% 36%,26% 54%,15% 49%,19% 66%,6% 62%,0 85%)}
+.corner+.corner{left:auto;right:0;transform:scaleX(-1)}
+#switch{display:flex;justify-content:center;align-items:center;gap:1.8vw;padding:1vw 0 .6vw;position:relative}
+#switch button,#directions{border:2px solid #99785f;box-shadow:0 3px 4px #6c382b40,inset 0 2px 3px white;background:linear-gradient(#fffdf4,#f5e4cf);border-radius:50px;min-height:0;font-size:2vw;padding:.55vw 2vw}
+#switch .arrow{padding:0;background:linear-gradient(#b57b42,#71431e);color:white;width:4.2vw;height:4.2vw;font:3vw/1 Arial;border-color:#734828}
+#date{min-width:51%;max-width:65%;overflow-wrap:anywhere}
+#route{display:flex;overflow:auto;padding:.5vw 3% 1vw;position:relative}
+#route button{flex:1 0 20%;position:relative;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;font-size:1.55vw;line-height:1.3}
+#route button:not(:last-child):before{content:'';position:absolute;top:4.4vw;width:100%;left:50%;height:3px;background:#b7987b}
+#route button:not(:last-child):after{content:'👣';position:absolute;left:100%;top:4.4vw;transform:translate(-50%,-50%);font-size:1.6vw;filter:sepia(1) brightness(.65)}
+.pic{display:block;width:7.6vw;aspect-ratio:1;border-radius:50%;border:.22vw solid #916e53;background:white url(autumn.png) var(--x) var(--y)/600% auto;position:relative;box-shadow:inset 0 0 0 3px white}
+#route span{padding:.35vw .5vw;border-radius:40px;max-width:100%;overflow-wrap:anywhere}
+[aria-pressed=true] .pic{border-color:#ff796f;box-shadow:0 0 8px coral,inset 0 0 0 3px white}
+[aria-pressed=true] .pic:after{content:'';position:absolute;bottom:-.4vw;left:41%;width:13%;aspect-ratio:1;border:3px solid white;background:#ff5145;border-radius:50% 50% 0;transform:rotate(45deg);box-shadow:0 0 4px red}
+[aria-pressed=true] span{background:#ffd7d0;box-shadow:0 1px 4px #c87972}
+#view{height:24vw;background:url(autumn.png) center 10%/100% auto;position:relative}
+#wood{position:absolute;left:7%;bottom:21%;color:#fff6dc;background:repeating-linear-gradient(#854420,#683215 32%,#492411 33%);border:3px solid #452516;box-shadow:inset 0 0 0 3px #f7d5a3,0 3px 6px #351f19;border-radius:1vw;text-align:center;width:17%;font-size:1.35vw;padding:.7vw;line-height:1.6;text-shadow:1px 1px #321;max-height:75%}
+#wood b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.65vw}
+#wood:after{content:'';position:absolute;left:13%;width:74%;height:5vw;top:100%;border-inline:.9vw solid #683918;box-sizing:border-box}
+#details{display:flex;align-items:center;gap:1.5vw;margin:0 1.2vw 2vw;background:#fffaf0;border:1px solid #ad9079;border-radius:1.6vw;padding:1vw 1.5vw;box-shadow:0 3px 6px #69472b47;font-size:1.45vw;overflow-wrap:anywhere}
+#details .pic{width:6vw;border:none;mix-blend-mode:multiply;flex:none}
+#intro{flex:1}#intro b{display:block;font-size:1.8vw}
+#meta{width:26%;border-left:1px solid #cbb7a6;padding-left:2vw}
+#directions{font-size:1.5vw;padding:1vw 2vw;min-height:0}
+#planner{width:min(1060px,94%);margin:auto}
+.active,.primary{background:#834623}button,a{background-color:#f5e6d1}header button{background:transparent}
+#planner nav button{color:#412b20}#planner nav .active{color:white}
+@media(max-width:600px) and (orientation:portrait){
+header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}header b{width:100%;text-align:center;font-size:21px}header svg{width:44px}header button{font-size:14px;min-height:34px}
+#switch{padding:16px 0 12px}#switch button{font-size:15px;padding:8px}#switch .arrow{width:37px;height:37px;font-size:24px}
+#route{padding:5px 0 12px}#route button{flex-basis:25%;font-size:13px}#route .pic{width:18vw;border-width:2px}#route button:not(:last-child):before,#route button:not(:last-child):after{top:9vw}#route button:not(:last-child):after{font-size:3vw}#route span{margin-top:5px;padding:4px 1px;font-size:min(13px,3.2vw)}
+#view{height:58vw;background-size:202% auto;background-position:41% top}
+#wood{left:auto;right:3%;bottom:10%;font-size:12px;width:32%;padding:6px}#wood b{font-size:14px}
+#details{flex-wrap:wrap;font-size:14px;margin:0 8px 20px;padding:12px;gap:10px;border-radius:14px}#details .pic{width:54px}#intro b{font-size:17px}#meta{width:100%;border:none;padding:0}#directions{font-size:16px;width:100%;text-align:center;padding:10px}
+}
+@media(orientation:landscape) and (max-width:950px){header{height:6vw}header button,#details,#directions,#wood{font-size:1.8vw}#route button{font-size:1.9vw}#wood{line-height:1.25}#tour{display:grid;grid-template-rows:auto auto auto auto}#switch{padding:.5vw 0}#route{padding:.3vw 3% .6vw}#route .pic{width:6vw}#route button:not(:last-child):before,#route button:not(:last-child):after{top:3.4vw}#view{height:23vw;background-size:100% 230%;background-position:top}#details{padding:.6vw 1vw}#switch .arrow{width:5vw;height:5vw}}
+</style>
+<header><b><svg viewBox="0 0 80 32"><path fill="currentColor" d="M0 30 17 13 22 17 37 0 51 17 59 10 80 30 59 19 54 22 49 20 52 28 37 15 31 22 28 17 15 29 18 21Z"/></svg>Travel Companion</b>
+<button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
+<div id="tour"><div class="corner"></div><div class="corner"></div>
+<div id="switch"><button class="arrow" aria-label="上一日" onclick="moveDay(-1)">‹</button><button id="date" onclick="jump('days')"></button><button class="arrow" aria-label="下一日" onclick="moveDay(1)">›</button></div>
+<div id="route"></div>
+<div id="view"><div id="wood"></div></div>
+<div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
+<div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><small>布魯塞爾時間　<b id="clock"></b><br>示例行程可自由修改</small></section><b id="summary"></b>
 <nav id="days" aria-label="每日行程"></nav>
 <main><div><section><h2 id="city"></h2><button class="primary" onclick="edit()">＋ 新增行程</button></section>
 <div id="list"></div>
@@ -67,7 +104,7 @@ footer{margin-top:20px}
 <hr><p><a href="https://www.belgiantrain.be/en" target="_blank" rel="noopener">SNCB 火車時刻表 ↗</a></p>
 <small>當地緊急求助電話　112</small></aside></main>
 <footer>預設內容為示例。修改只會儲存喺目前瀏覽器。</footer>
-<dialog id="box"><form id="editor"><h2 id="heading"></h2><div id="fields"></div>
+</div><dialog id="box"><form id="editor"><h2 id="heading"></h2><div id="fields"></div>
 <button type="button" onclick="box.close()">取消</button> <button class="primary">儲存</button> <button type="button" id="removeItem">刪除</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
@@ -76,12 +113,6 @@ function tick(){
 }
 tick()
 setInterval(tick,10000)
-;[64,92,77,65,108,89,74,99].forEach((h,i)=>{
- $('houses').innerHTML+=`<g transform="translate(${113+i*57} ${190-h})">
- <path fill="${['#e58a58','#f9ddad','#a84735','#46908b'][i%4]}" d="M0 ${h}V0h8v-9h8v-9h8v-9h9v9h8v9h8v9h8v${h}"/>
- <path stroke="#254f50" stroke-width="8" d="M14 9v15m14 0V9m14 0v15M14 35v15m14 0V35m14 0v15"/>
- <circle cx="28" cy="-6" r="4" fill="#fff7db"/></g>`
-})
 const demo=[
  ['布魯塞爾',[['09:00','布魯塞爾大廣場','Grand Place, Brussels'],['10:30','皇家聖休伯特拱廊','Galeries Royales Saint-Hubert'],['12:30','午餐 · 青口薯條','Place Sainte-Catherine, Brussels'],['15:00','藝術之丘','Mont des Arts']]],
  ['布魯日',[['09:30','市集廣場','Markt, Brugge'],['10:30','布魯日鐘樓','Belfort Brugge'],['13:30','玫瑰碼頭','Rozenhoedkaai'],['16:00','愛之湖','Minnewater']]],
@@ -89,6 +120,65 @@ const demo=[
  ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
 ]
 let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
+const guide=[
+ [0,60,'欣賞市政廳尖塔同廣場四周嘅金色公會大樓。'],
+ [1,45,'沿玻璃拱頂長廊散步，逛朱古力店。'],
+ [2,60,'去聖凱瑟琳廣場附近試比利時青口薯條。'],
+ [3,45,'沿花園階梯望向布魯塞爾舊城。'],
+ [4,45,'沿廣場欣賞彩色階梯山牆。'],[5,60,'登上鐘樓俯瞰布魯日屋頂。'],
+ [6,30,'在運河轉角拍下鐘樓倒影。'],[7,45,'沿湖畔小徑散步，留意天鵝。'],
+ [8,60,'參觀哥德式教堂及根特祭壇畫。'],[9,20,'從橋上欣賞根特三塔。'],
+ [6,45,'沿河岸欣賞歷史商會建築。'],[10,90,'走入中世紀城堡，登上城牆。'],
+ [11,30,'欣賞大堂穹頂同石造階梯。'],[8,60,'欣賞魯本斯畫作。'],
+ [4,45,'欣賞市政廳及布拉博噴泉。'],[6,90,'從博物館眺望港口。']
+]
+const places=demo.flatMap(d=>d[1]).map(a=>a[2])
+let selected=0,prevDay=-1
+function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
+function moveDay(step){day=(day+step+trip.days.length)%trip.days.length;render()}
+$('start').value=trip.start||''
+$('start').onchange=()=>{trip.start=$('start').value;save()}
+function picture(node,n){
+ node.style.setProperty('--x',n%6*20+'%')
+ node.style.setProperty('--y',n<6?'59.3%':'96.8%')
+}
+function showTour(city,items){
+ if(prevDay!==day||selected>=items.length)selected=0
+ prevDay=day
+ const date=new Date(trip.start+'T12:00')
+ date.setDate(date.getDate()+day)
+ $('date').textContent='▦　Day '+(day+1)+(trip.start?' · '+date.toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short'}):'')+' — '+city+' 🍁'
+ const route=$('route')
+ route.replaceChildren()
+ $('details').hidden=!items.length
+ $('details').style.display=items.length?'flex':'none'
+ $('wood').textContent='未有行程'
+ items.forEach(([time,name,place],i)=>{
+  const [icon,minutes,description]=guide[places.indexOf(place)]||[3,null,place]
+  const button=el('button',route)
+  button.setAttribute('aria-pressed',i===selected)
+  const pic=el('div',button)
+  pic.className='pic'
+  picture(pic,icon)
+  el('span',button,name)
+  button.onclick=()=>{selected=i;showTour(city,items)}
+  if(i!==selected)return
+  $('wood').textContent='Next Stop'
+  el('b',$('wood'),name)
+  $('wood').append(time+' 到達')
+  picture($('badge'),icon)
+  $('intro').replaceChildren()
+  el('b',$('intro'),name)
+  $('intro').append(description)
+  $('meta').textContent='◷ '+(minutes?'建議停留 · '+minutes+' 分鐘':time)
+  el('div',$('meta'),'◇ '+place)
+  $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(place+', Belgium')
+ })
+ if(items.length){
+  const cur=route.children[selected]
+  route.scrollLeft=cur.offsetLeft-route.offsetLeft-(route.clientWidth-cur.offsetWidth)/2
+ }
+}
 function el(tag,parent,value){
  const node=document.createElement(tag)
  node.textContent=value??''
@@ -101,6 +191,7 @@ function save(){
 }
 function render(){
  const days=trip.days,[city,items]=days[day]
+ showTour(city,items)
  $('summary').textContent=days.length+' 日 · '+days.flatMap(d=>d[1]).length+' 個行程'+(trip.changed?'':'　示例')
  $('days').replaceChildren()
  days.forEach(([name],i)=>{
