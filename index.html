@@ -87,6 +87,16 @@ header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}hea
 #details{flex-wrap:wrap;font-size:14px;margin:0 8px 20px;padding:12px;gap:10px;border-radius:14px}#details .pic{width:54px}#intro b{font-size:17px}#meta{width:100%;border:none;padding:0}#directions{font-size:16px;width:100%;text-align:center;padding:10px}
 }
 @media(orientation:landscape) and (max-width:950px){header{height:6vw}header button,#details,#directions,#wood{font-size:1.8vw}#route button{font-size:1.9vw}#wood{line-height:1.25}#tour{display:grid;grid-template-rows:auto auto auto auto}#switch{padding:.5vw 0}#route{padding:.3vw 3% .6vw}#route .pic{width:6vw}#route button:not(:last-child):before,#route button:not(:last-child):after{top:3.4vw}#view{height:23vw;background-size:100% 230%;background-position:top}#details{padding:.6vw 1vw}#switch .arrow{width:5vw;height:5vw}}
+#view{background-image:url(scenes.png);height:32.65vw;background-size:100% auto;background-position:center var(--pos,0%);background-repeat:no-repeat}
+#wood{left:2%;width:16%;bottom:16%}
+#wood:after{height:4.8vw}
+#sceneType{display:block;width:100%;padding:10px;font:inherit;background:white;border:1px solid #ccc;border-radius:12px}
+@media(max-width:650px) and (orientation:portrait){
+ #view{height:49vw;background-size:150% auto;margin-bottom:44px}
+ #wood{left:0;bottom:-44px;width:100%;height:44px;max-height:none;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:0;font-size:12px}
+ #wood b{max-width:52%;font-size:14px}
+ #wood:after{display:none}
+}
 </style>
 <header><b><svg viewBox="0 0 80 32"><path fill="currentColor" d="M0 30 17 13 22 17 37 0 51 17 59 10 80 30 59 19 54 22 49 20 52 28 37 15 31 22 28 17 15 29 18 21Z"/></svg>Travel Companion</b>
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
@@ -142,7 +152,18 @@ function picture(node,n){
  node.style.setProperty('--x',n%6*20+'%')
  node.style.setProperty('--y',n<6?'59.3%':'96.8%')
 }
+function sceneFor([time,name,place,type]){
+ if(['walk','meal','ride'].includes(type))return type
+ const text=name+' '+place
+ if(/機動遊戲|過山車|雲霄飛車|主題樂園|遊樂場|遊樂園|摩天輪|海盜船|roller.?coaster|amusement park|theme park|walibi|plopsaland|bobbejaanland/i.test(text))return 'ride'
+ if(/餐|食飯|吃飯|食嘢|飲茶|午膳|晚膳|下午茶|咖啡|甜品|窩夫|鬆餅|薯條|breakfast|brunch|lunch|dinner|restaurant|caf[eé]|waffle|bistro/i.test(text))return 'meal'
+ return 'walk'
+}
 function showTour(city,items){
+ const scene=items.length?sceneFor(items[selected]||items[0]):'walk'
+ $('view').dataset.scene=scene
+ $('view').style.setProperty('--pos',{walk:'0%',meal:'49.85%',ride:'100%'}[scene])
+ $('view').setAttribute('aria-label','男仔同白兔、女仔同哥基一齊'+{walk:'遊覽',meal:'坐低食飯',ride:'坐過山車'}[scene])
  if(prevDay!==day||selected>=items.length)selected=0
  prevDay=day
  const date=new Date(trip.start+'T12:00')
@@ -235,6 +256,13 @@ function form(title,labels,values,submit,remove){
  $('heading').textContent=title
  $('fields').replaceChildren()
  const inputs=labels.map((label,i)=>{
+  if(label==='活動場景'){
+   const select=el('select',el('label',$('fields'),label))
+   select.id='sceneType'
+   for(const [code,text] of Object.entries({auto:'自動辨認',walk:'遊覽',meal:'食飯',ride:'機動遊戲'}))el('option',select,text).value=code
+   select.value=values[i]||'auto'
+   return select
+  }
   const input=el('input',el('label',$('fields'),label))
   input.type=label==='時間'?'time':'text'
   input.required=true
@@ -250,9 +278,11 @@ function form(title,labels,values,submit,remove){
 }
 function edit(i){
  const items=trip.days[day][1]
- form(i==null?'新增行程':'編輯行程',['時間','活動','地圖搜尋地點'],items[i]||[],values=>{
+ form(i==null?'新增行程':'編輯行程',['時間','活動','地圖搜尋地點','活動場景'],items[i]||[],values=>{
   items[i??items.length]=values
+  const current=values
   items.sort((a,b)=>a[0].localeCompare(b[0]))
+  selected=items.indexOf(current)
  },i==null?null:()=>items.splice(i,1))
 }
 function renameDay(add=false){

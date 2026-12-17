@@ -13,6 +13,10 @@ with sync_playwright() as pw:
         assert page.inner_text("#date").find("Day 1")>=0
         assert page.eval_on_selector("#switch","el=>getComputedStyle(el).transform")=="none"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert page.get_attribute('#view','data-scene')=='walk'
+        page.click('#route button:nth-child(3)')
+        assert page.get_attribute('#view','data-scene')=='meal'
+        assert page.evaluate("sceneFor(['12:00','過山車',''])")=='ride'
         page.click("#route button:nth-child(2)")
         assert page.inner_text("#intro b")=="皇家聖休伯特拱廊"
         assert "Galeries" in page.get_attribute("#directions","href")
@@ -24,9 +28,15 @@ with sync_playwright() as pw:
         page.click('section button')
         for field,value in zip(page.locator('#fields input').all(),['07:00','測試','Test']):
             field.fill(value)
+        page.select_option('#sceneType','ride')
         page.click('form .primary')
+        assert page.get_attribute('#view','data-scene')=='ride'
         page.reload()
         assert page.is_checked('#pack input')
+        assert page.get_attribute('#view','data-scene')=='walk'
+        page.click('#route button:nth-child(3)')
+        assert page.get_attribute('#view','data-scene')=='meal'
+        assert page.evaluate("sceneFor(['12:00','過山車',''])")=='ride'
         page.click("#route button:nth-child(2)")
         assert page.inner_text("#intro b")=="皇家聖休伯特拱廊"
         assert "Galeries" in page.get_attribute("#directions","href")
