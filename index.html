@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-HK">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belgium · 比利時旅行手帳</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(1060px,92%);color:#173d39;background:#faf9f4;font:16px/1.55 system-ui,sans-serif;padding-bottom:50px}
+header,section,article,nav{display:flex;align-items:center;gap:12px}
+header,section{justify-content:space-between;margin:20px 0}
+header{font-weight:bold;letter-spacing:2px}
+small,footer{font-size:13px;color:#556f68;letter-spacing:0;font-weight:400}
+i{display:inline-block;width:27px;height:18px;background:linear-gradient(90deg,#212523 33%,#ffc84b 33% 66%,#df533e 66%);vertical-align:middle;margin-right:9px}
+.hero{background:#d7eae5;border-radius:22px;position:relative;overflow:hidden;padding:36px 5%}
+svg{position:absolute;right:0;bottom:0;height:100%;max-width:61%}
+.hero div{position:relative}
+h1{font:normal clamp(48px,8vw,92px)/1 Georgia;margin:10px 0;letter-spacing:-.055em}
+strong{font-size:12px;letter-spacing:3px}
+button,a,input{font:inherit;color:inherit;border-radius:12px}
+button,a{cursor:pointer;border:0;background:#edf2ed;padding:10px 15px;font-weight:600;font-size:14px;min-height:44px;text-decoration:none}
+button:hover,a:hover{box-shadow:inset 0 0 0 2px #87afa1}
+nav{overflow:auto;padding:20px 0 8px;gap:8px}
+nav button{background:white;border:1px solid #dfe5dc;flex:1;min-width:100px;white-space:nowrap;text-align:left}
+nav span{display:block;font: bold 11px/2 system-ui;letter-spacing:2px}
+.active,.primary{background:#155b50;color:white}
+.active span{color:#ffda89}
+main{display:grid;grid-template-columns:2fr 1fr;gap:30px}
+main>*{min-width:0}
+h2{margin:0;font-size:23px;overflow-wrap:anywhere}
+article,aside{background:white;border:1px solid #e6e6db;border-radius:17px;padding:18px;margin-bottom:10px}
+article div{flex:1;min-width:0;overflow-wrap:anywhere}
+time{font:bold 17px monospace;color:#bd542e}
+article button{background:none;padding:0 7px}
+article a{display:block;background:none;color:#307668;padding:4px 0;min-height:0;font-weight:400}
+aside{align-self:start;margin-top:20px;background:#fbefd8;border:0;padding:24px}
+label{display:block;margin:14px 0}
+input{accent-color:#155b50;padding:9px;border:1px solid #ccc;width:100%;min-width:0}
+[type=checkbox]{width:19px;height:19px;vertical-align:middle;margin-right:9px}
+:checked+span{text-decoration:line-through;opacity:.6}
+progress{accent-color:#155b50;width:100%;height:10px}
+dialog{border:none;color:inherit;border-radius:18px;width:min(400px,94%);padding:24px}
+dialog::backdrop{background:#122e2ba6}
+footer{margin-top:20px}
+@media(max-width:750px){main{display:block}svg{height:auto;width:61%}.hero{padding:20px 5% 60px}article{padding:12px;gap:8px}nav button{min-width:94px}header{font-size:14px}}
+@media(max-width:500px){svg{max-width:73%;width:73%;right:-11%}.hero{padding-bottom:92px}nav{padding-top:12px}section{margin:12px 0}time{font-size:14px}header{letter-spacing:0}}
+@media(orientation:landscape) and (max-height:500px){.hero{padding:12px 4%}h1{font-size:42px;margin:2px 0}svg{width:auto;height:100%;max-width:61%}header,section{margin:8px 0}nav{padding:8px 0}}
+</style>
+<header><b><i></i>旅行手帳</b><small>布魯塞爾時間　<b id="clock"></b></small></header>
+<div class="hero">
+<svg viewBox="0 0 560 240" aria-hidden="true">
+<circle cx="345" cy="111" r="86" fill="#ffcc70"/>
+<path d="M94 80q10 -3 15 5q4 -10 15 -10M141 51q8 0 11 5q4 -8 12 -7M418 39q9 -1 14 6q3 -9 13 -9" fill="none" stroke="#205651" stroke-width="3"/>
+<path fill="#37716a" d="M226 190V75h-6l15 -29 7 -42 8 42 15 29h-6v115"/>
+<circle cx="242" cy="86" r="10" fill="#fff2ce"/>
+<path d="M242 79v7l6 2" stroke="#244" fill="none" stroke-width="2"/>
+<g id="houses"></g>
+<path fill="#70b3b1" d="M0 240Q100 180 300 185H560V240"/>
+<path fill="#214f4f" fill-rule="evenodd" d="M82 205Q310 150 560 180v27H82M230 207C230 165 360 165 360 207M390 207C390 170 510 170 510 207"/>
+<path stroke="#e3f2dc" stroke-width="3" d="M119 220h68m28 9h45m42 -13h84m55 13h63m-75 -15h36"/>
+</svg>
+<div><strong>比利時之旅</strong><h1>Belgium</h1><b id="summary"></b></div></div>
+<nav id="days" aria-label="每日行程"></nav>
+<main><div><section><h2 id="city"></h2><button class="primary" onclick="edit()">＋ 新增行程</button></section>
+<div id="list"></div>
+<button onclick="renameDay()">編輯當日資料</button> <button onclick="renameDay(true)">＋ 加一日</button></div>
+<aside><h2>出發清單</h2><p id="count"></p><progress id="bar"></progress><div id="pack"></div>
+<hr><p><a href="https://www.belgiantrain.be/en" target="_blank" rel="noopener">SNCB 火車時刻表 ↗</a></p>
+<small>當地緊急求助電話　112</small></aside></main>
+<footer>預設內容為示例。修改只會儲存喺目前瀏覽器。</footer>
+<dialog id="box"><form id="editor"><h2 id="heading"></h2><div id="fields"></div>
+<button type="button" onclick="box.close()">取消</button> <button class="primary">儲存</button> <button type="button" id="removeItem">刪除</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+function tick(){
+ $('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit'})
+}
+tick()
+setInterval(tick,10000)
+;[64,92,77,65,108,89,74,99].forEach((h,i)=>{
+ $('houses').innerHTML+=`<g transform="translate(${113+i*57} ${190-h})">
+ <path fill="${['#e58a58','#f9ddad','#a84735','#46908b'][i%4]}" d="M0 ${h}V0h8v-9h8v-9h8v-9h9v9h8v9h8v9h8v${h}"/>
+ <path stroke="#254f50" stroke-width="8" d="M14 9v15m14 0V9m14 0v15M14 35v15m14 0V35m14 0v15"/>
+ <circle cx="28" cy="-6" r="4" fill="#fff7db"/></g>`
+})
+const demo=[
+ ['布魯塞爾',[['09:00','布魯塞爾大廣場','Grand Place, Brussels'],['10:30','皇家聖休伯特拱廊','Galeries Royales Saint-Hubert'],['12:30','午餐 · 青口薯條','Place Sainte-Catherine, Brussels'],['15:00','藝術之丘','Mont des Arts']]],
+ ['布魯日',[['09:30','市集廣場','Markt, Brugge'],['10:30','布魯日鐘樓','Belfort Brugge'],['13:30','玫瑰碼頭','Rozenhoedkaai'],['16:00','愛之湖','Minnewater']]],
+ ['根特',[['09:30','聖巴夫主教座堂','Sint-Baafskathedraal Gent'],['11:00','聖米迦勒橋','Sint-Michielsbrug Gent'],['13:00','香草河岸','Graslei'],['15:00','伯爵城堡','Gravensteen']]],
+ ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
+]
+let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
+function el(tag,parent,value){
+ const node=document.createElement(tag)
+ node.textContent=value??''
+ parent.append(node)
+ return node
+}
+function save(){
+ localStorage.setItem('be-trip-v1',JSON.stringify(trip))
+ render()
+}
+function render(){
+ const days=trip.days,[city,items]=days[day]
+ $('summary').textContent=days.length+' 日 · '+days.flatMap(d=>d[1]).length+' 個行程'+(trip.changed?'':'　示例')
+ $('days').replaceChildren()
+ days.forEach(([name],i)=>{
+  const btn=el('button',$('days'))
+  el('span',btn,'DAY '+String(i+1).padStart(2,'0'))
+  btn.append(name)
+  btn.style.minWidth='max-content'
+  if(i===day)btn.className='active'
+  btn.onclick=()=>{day=i;render()}
+ })
+ const active=document.querySelector('.active')
+ $('days').scrollLeft=active.offsetLeft-$('days').offsetLeft-20
+ $('city').textContent=city
+ $('list').replaceChildren()
+ if(!items.length)el('p',$('list'),'未有行程，新增第一站。')
+ items.forEach(([time,name,place],i)=>{
+  const row=el('article',$('list'))
+  el('time',row,time)
+  const info=el('div',row)
+  el('b',info,name)
+  const link=el('a',info,place+' ↗')
+  link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place+', Belgium')
+  link.target='_blank'
+  link.rel='noopener'
+  el('button',row,'編輯').onclick=()=>edit(i)
+ })
+ $('pack').replaceChildren()
+ const tasks=['護照及旅遊保險','機票及酒店確認書','火車票及景點預約','歐元及信用卡','歐規轉插及充電器','雨具及舒適步行鞋']
+ $('count').textContent='已準備 '+trip.done.length+' / '+tasks.length
+ $('bar').value=trip.done.length/tasks.length
+ tasks.forEach((task,i)=>{
+  const label=el('label',$('pack'))
+  const check=el('input',label)
+  check.type='checkbox'
+  check.checked=trip.done.includes(i)
+  check.onchange=()=>{trip.done=check.checked?[...trip.done,i]:trip.done.filter(n=>n!==i);save()}
+  el('span',label,task)
+ })
+}
+function form(title,labels,values,submit,remove){
+ $('heading').textContent=title
+ $('fields').replaceChildren()
+ const inputs=labels.map((label,i)=>{
+  const input=el('input',el('label',$('fields'),label))
+  input.type=label==='時間'?'time':'text'
+  input.required=true
+  input.pattern='.*\\S.*'
+  input.value=values[i]||''
+  return input
+ })
+ function finish(){trip.changed=true;save();$('box').close()}
+ $('editor').onsubmit=e=>{e.preventDefault();submit(inputs.map(input=>input.value.trim()));finish()}
+ $('removeItem').hidden=!remove
+ $('removeItem').onclick=()=>{if(confirm('確定刪除？')){remove();finish()}}
+ $('box').showModal()
+}
+function edit(i){
+ const items=trip.days[day][1]
+ form(i==null?'新增行程':'編輯行程',['時間','活動','地圖搜尋地點'],items[i]||[],values=>{
+  items[i??items.length]=values
+  items.sort((a,b)=>a[0].localeCompare(b[0]))
+ },i==null?null:()=>items.splice(i,1))
+}
+function renameDay(add=false){
+ form(add?'加一日':'編輯當日資料',['城市或日期'],add?[]:trip.days[day],([name])=>{
+  if(add)day=trip.days.push([name,[]])-1
+  else trip.days[day][0]=name
+ },add||trip.days.length===1?null:()=>{trip.days.splice(day,1);day=Math.max(0,day-1)})
+}
+render()
+</script>
+</html>
