@@ -15,15 +15,23 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert page.get_attribute('#view','data-scene')=='walk'
         page.click('#route button:nth-child(3)')
+        assert "皇家聖休伯特拱廊 → 聖凱瑟琳廣場" in page.inner_text("#leg")
+        assert "Saint Catherine" in page.inner_text("#intro .english")
         assert page.get_attribute('#view','data-scene')=='meal'
         assert page.evaluate("sceneFor(['12:00','過山車',''])")=='ride'
         page.click("#route button:nth-child(2)")
         assert page.inner_text("#intro b")=="皇家聖休伯特拱廊"
         assert "Galeries" in page.get_attribute("#directions","href")
+        assert "布魯塞爾大廣場 → 皇家聖休伯特拱廊" in page.inner_text("#leg")
+        assert page.inner_text("#intro .english")==page.inner_text("#route button:nth-child(2) .english")
+        assert page.inner_text("#intro").count("。")>=2
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.click("button[aria-label=下一日]")
         assert "布魯日" in page.inner_text("#date")
         page.click('nav button:last-child')
         assert page.inner_text('#city')=='安特衛普'
+        assert page.inner_text("#intro .station")=="Antwerpen-Centraal"
+        assert page.evaluate("Array.from(document.querySelectorAll('.english,.station,#leg')).every(el=>el.scrollWidth<=el.clientWidth+1)")
         page.click('#pack input')
         page.click('section button')
         for field,value in zip(page.locator('#fields input').all(),['07:00','測試','Test']):
@@ -35,11 +43,17 @@ with sync_playwright() as pw:
         assert page.is_checked('#pack input')
         assert page.get_attribute('#view','data-scene')=='walk'
         page.click('#route button:nth-child(3)')
+        assert "皇家聖休伯特拱廊 → 聖凱瑟琳廣場" in page.inner_text("#leg")
+        assert "Saint Catherine" in page.inner_text("#intro .english")
         assert page.get_attribute('#view','data-scene')=='meal'
         assert page.evaluate("sceneFor(['12:00','過山車',''])")=='ride'
         page.click("#route button:nth-child(2)")
         assert page.inner_text("#intro b")=="皇家聖休伯特拱廊"
         assert "Galeries" in page.get_attribute("#directions","href")
+        assert "布魯塞爾大廣場 → 皇家聖休伯特拱廊" in page.inner_text("#leg")
+        assert page.inner_text("#intro .english")==page.inner_text("#route button:nth-child(2) .english")
+        assert page.inner_text("#intro").count("。")>=2
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.click("button[aria-label=下一日]")
         assert "布魯日" in page.inner_text("#date")
         page.click('nav button:last-child')
@@ -58,6 +72,13 @@ with sync_playwright() as pw:
             assert theme+'-pets.webp' in page.eval_on_selector('#view','el=>getComputedStyle(el).backgroundImage')
         page.reload()
         assert page.input_value('#season')=='winter'
+        page.click("article:nth-child(2) button")
+        page.click("#fields summary")
+        for label,value in [("上車站本地名","Test A"),("車頭方向","Test Direction"),("落車站本地名","Test B")]:
+            page.get_by_label(label).fill(value)
+        page.click("form .primary")
+        assert page.locator("#leg dd").all_inner_texts()[1:5]==["Test A","待核實","Test Direction","Test B"]
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.close()
         print(w,h,'passed')
     browser.close()

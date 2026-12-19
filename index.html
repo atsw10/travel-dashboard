@@ -103,6 +103,35 @@ header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}hea
 #tour[data-season=winter]{background:linear-gradient(#f8fcff,#d9ecfc)}
 #tour[data-season=spring]{background:linear-gradient(#fffafa,#ffe7ee)}
 #tour[data-season=summer]{background:linear-gradient(#fffeee,#e8f6da)}
+#route{min-width:0;align-items:start}
+#route button{min-width:min(145px,41vw);overflow-wrap:anywhere}
+.english,.station{display:block;font:500 14px/1.35 Arial;color:#664737;white-space:normal;overflow-wrap:anywhere;margin:4px auto}
+.station{font-weight:bold;color:#884126;letter-spacing:0}
+.active .english{color:white}
+#details{flex-wrap:wrap;font-size:16px;line-height:1.6}
+#intro{min-width:0}
+#intro .english{font-size:16px;font-weight:bold}
+#leg{flex:1 0 100%;min-width:0;border-top:1px solid #dac8b3;padding-top:10px;white-space:pre-line}
+#leg h3{margin:0;color:#864622;font-size:16px}
+#leg b,#leg small{display:block;margin:5px 0}
+#leg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+#leg dd{margin:0;font-weight:bold}
+#directions{order:5;margin-left:auto;font-size:16px}
+#meta{width:23%}
+#wood b{white-space:normal;font-size:clamp(12px,1.25vw,20px);overflow-wrap:anywhere}
+#fields details{margin:12px 0}
+summary{cursor:pointer}
+textarea{width:100%;min-height:78px;font:inherit;border:1px solid #ccc;border-radius:10px}
+@media(max-width:950px){
+ #tour{display:block}
+ #route button{font-size:15px}
+ #route span{font-size:14px}
+ #intro b{font-size:18px}
+ #meta{width:100%;border:0;padding:0}
+ #details{padding:14px;gap:10px}
+ #directions{width:100%;text-align:center;padding:10px}
+ #wood b{white-space:nowrap}
+}
 </style>
 <header><b><svg viewBox="0 0 80 32"><path fill="currentColor" d="M0 30 17 13 22 17 37 0 51 17 59 10 80 30 59 19 54 22 49 20 52 28 37 15 31 22 28 17 15 29 18 21Z"/></svg>Travel Companion</b>
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
@@ -110,7 +139,7 @@ header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}hea
 <div id="switch"><button class="arrow" aria-label="上一日" onclick="moveDay(-1)">‹</button><button id="date" onclick="jump('days')"></button><button class="arrow" aria-label="下一日" onclick="moveDay(1)">›</button></div>
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
-<div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
+<div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
 <div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><label>四季插畫<select id="season"><option value="auto">跟行程日期</option><option value="spring">🌸 春天微雨</option><option value="summer">☀️ 夏日晴天</option><option value="autumn">🍁 秋風紅葉</option><option value="winter">❄️ 冬夜飄雪</option></select></label><small id="weather"></small><small>布魯塞爾時間　<b id="clock"></b><br>示例行程可自由修改</small></section><b id="summary"></b>
 <nav id="days" aria-label="每日行程"></nav>
 <main><div><section><h2 id="city"></h2><button class="primary" onclick="edit()">＋ 新增行程</button></section>
@@ -136,19 +165,7 @@ const demo=[
  ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
 ]
 let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
-const guide=[
- [0,60,'欣賞市政廳尖塔同廣場四周嘅金色公會大樓。'],
- [1,45,'沿玻璃拱頂長廊散步，逛朱古力店。'],
- [2,60,'去聖凱瑟琳廣場附近試比利時青口薯條。'],
- [3,45,'沿花園階梯望向布魯塞爾舊城。'],
- [4,45,'沿廣場欣賞彩色階梯山牆。'],[5,60,'登上鐘樓俯瞰布魯日屋頂。'],
- [6,30,'在運河轉角拍下鐘樓倒影。'],[7,45,'沿湖畔小徑散步，留意天鵝。'],
- [8,60,'參觀哥德式教堂及根特祭壇畫。'],[9,20,'從橋上欣賞根特三塔。'],
- [6,45,'沿河岸欣賞歷史商會建築。'],[10,90,'走入中世紀城堡，登上城牆。'],
- [11,30,'欣賞大堂穹頂同石造階梯。'],[8,60,'欣賞魯本斯畫作。'],
- [4,45,'欣賞市政廳及布拉博噴泉。'],[6,90,'從博物館眺望港口。']
-]
-const places=demo.flatMap(d=>d[1]).map(a=>a[2])
+</script><script src="guide.js"></script><script>
 let selected=0,prevDay=-1
 function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
 function moveDay(step){day=(day+step+trip.days.length)%trip.days.length;render()}
@@ -184,19 +201,22 @@ function showTour(city,items){
  $('tour').style.setProperty('--season-art','url('+season+'-pets.webp)')
  $('weather').textContent=weather[1]+' · 插畫效果，非即時天氣'+(!trip.start&&$('season').value==='auto'?'（按比利時當月）':'')
  $('date').textContent='▦　Day '+(day+1)+(trip.start?' · '+date.toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short'}):'')+' — '+city+' '+weather[0]
+ if(cities[city])el('small',$('date'),cities[city]).className='english'
  const route=$('route')
  route.replaceChildren()
  $('details').hidden=!items.length
  $('details').style.display=items.length?'flex':'none'
  $('wood').textContent='未有行程'
  items.forEach(([time,name,place],i)=>{
-  const [icon,minutes,description]=guide[places.indexOf(place)]||[3,null,place]
+  const {icon=3,minutes,description,zh}=infoFor(items[i])
   const button=el('button',route)
   button.setAttribute('aria-pressed',i===selected)
   const pic=el('div',button)
   pic.className='pic'
   picture(pic,icon)
-  el('span',button,name)
+  el('span',button,zh)
+  titles(button,items[i])
+  if(zh!==name)el('small',button,name)
   button.onclick=()=>{selected=i;showTour(city,items)}
   if(i!==selected)return
   $('wood').textContent='Next Stop'
@@ -204,11 +224,13 @@ function showTour(city,items){
   $('wood').append(time+' 到達')
   picture($('badge'),icon)
   $('intro').replaceChildren()
-  el('b',$('intro'),name)
+  el('b',$('intro'),zh)
+  titles($('intro'),items[i])
   $('intro').append(description)
   $('meta').textContent='◷ '+(minutes?'建議停留 · '+minutes+' 分鐘':time)
   el('div',$('meta'),'◇ '+place)
   $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(place+', Belgium')
+  legFor(items,i)
  })
  if(items.length){
   const cur=route.children[selected]
@@ -234,6 +256,7 @@ function render(){
   const btn=el('button',$('days'))
   el('span',btn,'DAY '+String(i+1).padStart(2,'0'))
   btn.append(name)
+  if(cities[name])el("small",btn,cities[name]).className="english"
   btn.style.minWidth='max-content'
   if(i===day)btn.className='active'
   btn.onclick=()=>{day=i;render()}
@@ -248,6 +271,7 @@ function render(){
   el('time',row,time)
   const info=el('div',row)
   el('b',info,name)
+  titles(info,items[i])
   const link=el('a',info,place+' ↗')
   link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place+', Belgium')
   link.target='_blank'
@@ -270,7 +294,17 @@ function render(){
 function form(title,labels,values,submit,remove){
  $('heading').textContent=title
  $('fields').replaceChildren()
+ let extra
  const inputs=labels.map((label,i)=>{
+  if(i>=4){
+   if(i===7){
+    extra=el('details',$('fields'))
+    el('summary',extra,'由上一站點去 · 選填')
+   }
+   const field=el([6,8,13,14].includes(i)?'textarea':'input',el('label',extra||$('fields'),label))
+   field.value=values[i]||''
+   return field
+  }
   if(label==='活動場景'){
    const select=el('select',el('label',$('fields'),label))
    select.id='sceneType'
@@ -293,11 +327,14 @@ function form(title,labels,values,submit,remove){
 }
 function edit(i){
  const items=trip.days[day][1]
- form(i==null?'新增行程':'編輯行程',['時間','活動','地圖搜尋地點','活動場景'],items[i]||[],values=>{
+ form(i==null?'新增行程':'編輯行程',['時間','活動','地圖搜尋地點','活動場景','英文地名（選填）','車站／站牌本地名稱（選填）','簡介（選填）','每日第一站起點','步行時間及路標／步行去站','上車站本地名','交通工具及路線號碼','車頭方向／終點','落車站本地名','轉車步驟（直達請填無）','落車後點行'],items[i]||[],values=>{
+  const old=items[i]
+  const changedLeg=values.slice(7).some((value,j)=>value!==(old?.[j+7]||''))
   items[i??items.length]=values
   const current=values
   items.sort((a,b)=>a[0].localeCompare(b[0]))
   selected=items.indexOf(current)
+  values[15]=changedLeg?(items[selected-1]?.[2]||values[7]):old?.[2]===values[2]?old?.[15]:null
  },i==null?null:()=>items.splice(i,1))
 }
 function renameDay(add=false){
