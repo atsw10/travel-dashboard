@@ -142,24 +142,41 @@ textarea{width:100%;min-height:78px;font:inherit;border:1px solid #ccc;border-ra
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
 <div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
-<div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><label>四季插畫<select id="season"><option value="auto">跟行程日期</option><option value="spring">🌸 春天微雨</option><option value="summer">☀️ 夏日晴天</option><option value="autumn">🍁 秋風紅葉</option><option value="winter">❄️ 冬夜飄雪</option></select></label><small id="weather"></small><small>布魯塞爾時間　<b id="clock"></b><br>示例行程可自由修改</small></section><b id="summary"></b>
+<div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><label>四季插畫<select id="season"><option value="auto">跟行程日期</option><option value="spring">🌸 春天微雨</option><option value="summer">☀️ 夏日晴天</option><option value="autumn">🍁 秋風紅葉</option><option value="winter">❄️ 冬夜飄雪</option></select></label><small id="weather"></small><small>當地時間　<b id="clock"></b><br><span id="title"></span></small></section><b id="summary"></b>
 <div style="margin:12px 0"><input type="file" id="importFile" accept=".json,application/json" hidden><button onclick="document.getElementById('importFile').click()">匯入 JSON</button> <button id="exportFile">匯出 JSON</button> <button id="restore">還原備份</button><br><small>只儲存喺本機瀏覽器。可先匯出範本，再匯入同格式行程。</small></div>
+<button id="sharedNote" hidden>🔐 解鎖行程密文</button>
+<button id="private">🔒 私人備註</button>
+<dialog id="vault" aria-label="私人備註">
+<h2>私人備註</h2>
+<p>新備註只喺本機加密。要兩部機共用，可匯出密文交畀 Codex 加入公開行程，密文會留喺 Git 歷史。用獨立長密碼，忘記就無法復原。清除瀏覽器資料前請先匯出。</p>
+<div id="unlockArea">
+<label>密碼<input type="password" id="secret" autocomplete="off"></label>
+<label id="repeatArea">確認新密碼<input type="password" id="repeat" autocomplete="off"></label>
+<button class="primary" id="unlock">解鎖</button>
+<button id="exportVault">匯出已儲存密文</button>
+<input type="file" hidden id="loadVault" accept=".json">
+<button onclick="document.getElementById('loadVault').click()">開啟加密檔</button>
+</div>
+<div id="memoArea" hidden><label>私人資料<textarea id="memo" maxlength="10000" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" translate="no"></textarea></label>
+<button class="primary" id="saveVault">加密儲存</button></div>
+<p role="status" id="vaultStatus"></p>
+<button id="lock">關閉並鎖定</button>
+</dialog>
 <nav id="days" aria-label="每日行程"></nav>
 <main><div><section><h2 id="city"></h2><button class="primary" onclick="edit()">＋ 新增行程</button></section>
 <div id="list"></div>
 <button onclick="renameDay()">編輯當日資料</button> <button onclick="renameDay(true)">＋ 加一日</button></div>
 <aside><h2>出發清單</h2><p id="count"></p><progress id="bar"></progress><div id="pack"></div>
-<hr><p><a href="https://www.belgiantrain.be/en" target="_blank" rel="noopener">SNCB 火車時刻表 ↗</a></p>
-<small>當地緊急求助電話　112</small></aside></main>
-<footer>預設內容為示例。修改只會儲存喺目前瀏覽器。</footer>
+<div id="railHelp"><hr><p><a href="https://www.belgiantrain.be/en" target="_blank" rel="noopener">SNCB 火車時刻表 ↗</a></p>
+<small>當地緊急求助電話　112</small></div></aside></main>
+<footer><span id="notice"></span>公開行程更新時會備份目前版本。修改只會儲存喺目前瀏覽器。</footer>
 </div><dialog id="box"><form id="editor"><h2 id="heading"></h2><div id="fields"></div>
 <button type="button" onclick="box.close()">取消</button> <button class="primary">儲存</button> <button type="button" id="removeItem">刪除</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 function tick(){
- $('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit'})
+ $('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:trip.zone||'Europe/Brussels',hour:'2-digit',minute:'2-digit'})
 }
-tick()
 setInterval(tick,10000)
 const demo=[
  ['布魯塞爾',[['09:00','布魯塞爾大廣場','Grand Place, Brussels'],['10:30','皇家聖休伯特拱廊','Galeries Royales Saint-Hubert'],['12:30','午餐 · 青口薯條','Place Sainte-Catherine, Brussels'],['15:00','藝術之丘','Mont des Arts']]],
@@ -168,7 +185,7 @@ const demo=[
  ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
 ]
 let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
-</script><script src="guide.js"></script><script>
+</script><script src="guide.js?v=public1"></script><script>
 let selected=0,prevDay=-1
 function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
 function moveDay(step){day=(day+step+trip.days.length)%trip.days.length;render()}
@@ -197,14 +214,14 @@ function showTour(city,items){
  prevDay=day
  const date=new Date(trip.start+'T12:00')
  date.setDate(date.getDate()+day)
- const month=trip.start?date.getMonth()+1:Number(new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Europe/Brussels'}).format(new Date()))
+ const month=trip.start?date.getMonth()+1:Number(new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:trip.zone||'Europe/Brussels'}).format(new Date()))
  const season=trip.season in themes?trip.season:['winter','spring','summer','autumn'][Math.floor(month%12/3)]
  const weather=themes[season]
  $('tour').dataset.season=season
  $('tour').style.setProperty('--season-art','url('+season+'-pets.webp)')
- $('weather').textContent=weather[1]+' · 插畫效果，非即時天氣'+(!trip.start&&$('season').value==='auto'?'（按比利時當月）':'')
+ $('weather').textContent=weather[1]+' · 插畫效果，非即時天氣'+(!trip.start&&$('season').value==='auto'?'（按當地月份）':'')
  $('date').textContent='▦　Day '+(day+1)+(trip.start?' · '+date.toLocaleDateString('en-GB',{day:'numeric',month:'short',weekday:'short'}):'')+' — '+city+' '+weather[0]
- if(cities[city])el('small',$('date'),cities[city]).className='english'
+ if((trip.cities||cities)[city])el('small',$('date'),(trip.cities||cities)[city]).className='english'
  const route=$('route')
  route.replaceChildren()
  $('details').hidden=!items.length
@@ -232,7 +249,7 @@ function showTour(city,items){
   $('intro').append(description)
   $('meta').textContent='◷ '+(minutes?'建議停留 · '+minutes+' 分鐘':time)
   el('div',$('meta'),'◇ '+place)
-  $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(place+', Belgium')
+  $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapPlace(place))
   legFor(items,i)
  })
  if(items.length){
@@ -254,13 +271,13 @@ function render(){
  trainLinks()
  const days=trip.days,[city,items]=days[day]
  showTour(city,items)
- $('summary').textContent=days.length+' 日 · '+days.flatMap(d=>d[1]).length+' 個行程'+(trip.changed?'':'　示例')
+ $('summary').textContent=days.length+' 日 · '+days.flatMap(d=>d[1]).length+' 個行程'
  $('days').replaceChildren()
  days.forEach(([name],i)=>{
   const btn=el('button',$('days'))
   el('span',btn,'DAY '+String(i+1).padStart(2,'0'))
   btn.append(name)
-  if(cities[name])el("small",btn,cities[name]).className="english"
+  if((trip.cities||cities)[name])el("small",btn,(trip.cities||cities)[name]).className="english"
   btn.style.minWidth='max-content'
   if(i===day)btn.className='active'
   btn.onclick=()=>{day=i;render()}
@@ -277,7 +294,7 @@ function render(){
   el('b',info,name)
   titles(info,items[i])
   const link=el('a',info,place+' ↗')
-  link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place+', Belgium')
+  link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapPlace(place))
   link.target='_blank'
   link.rel='noopener'
   el('button',row,'編輯').onclick=()=>edit(i)
@@ -347,6 +364,6 @@ function renameDay(add=false){
   else trip.days[day][0]=name
  },add||trip.days.length===1?null:()=>{trip.days.splice(day,1);day=Math.max(0,day-1)})
 }
-render()
+boot()
 </script>
-</html>
+<script src="vault.js"></script></html>

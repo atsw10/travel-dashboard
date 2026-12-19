@@ -59,37 +59,14 @@ function legFor(items,i){
  else if(walk) el('div',box,'步行約 '+data.duration+' 分鐘 · '+data.walk)
  else el('div',box,'未有呢段路線資料。可喺編輯行程補充。')
  el('small',box,transit?'未核實出行日路線、假期班次及月台，請以營運商公布為準。':'建議路線未按出行日核實，步行時間只供參考。')
- if(transit)el('a',box,'查 SNCB 列車班次 ↗').href='https://www.belgiantrain.be/en'
+ if(transit&&trip.country==='Belgium')el('a',box,'查 SNCB 列車班次 ↗').href='https://www.belgiantrain.be/en'
  const url=new URL($('directions').href)
- url.searchParams.set('origin',from+', Belgium')
+ url.searchParams.set('origin',mapPlace(from))
  if(walk)url.searchParams.set('travelmode','walking')
  if(transit)url.searchParams.set('travelmode','transit')
  $('directions').href=url.href
 }
 
-// Optional city-to-city legs. Times mark when to leave the attraction, never a train departure.
-const trains=[
- ['17:00','布魯日站','Bruges Station','Brugge','Bruxelles-Central / Brussel-Centraal','由藝術之丘花園下端沿 Carrefour de l’Europe 指示行去中央車站，預留約 5–10 分鐘。','離開藝術之丘後，建議搭火車去下一日遊覽嘅布魯日。到站後可以喺站前廣場認路，翌日再入舊城。'],
- ['17:30','根特聖彼得站','Ghent Saint Peter’s Station','Gent-Sint-Pieters','Brugge','由愛之湖南面石橋沿 Minnewaterpark 外圍向西行，經 Buiten Begijnenvest 到 Stationsplein，預留約 10–15 分鐘。','由布魯日搭火車去根特，留意聖彼得站同 Dampoort 係兩個唔同車站。出站前可以先睇大堂壁畫。'],
- ['17:30','安特衛普中央車站','Antwerp Central Station','Antwerpen-Centraal','Gent-Dampoort','由伯爵城堡經 Vrijdagmarkt 行向 Sint-Jacobs，沿 Steendam 過橋接 Dampoortstraat，循車站指示到 Gent-Dampoort，預留約 25–35 分鐘。','由根特東面嘅 Dampoort 站去安特衛普。留意要去中央車站，唔好提早喺 Antwerpen-Berchem 落車。']
-].map(([time,zh,en,exit,board,walk,summary],d)=>[
- time,'🚆 '+zh,exit+' railway station','walk',en,exit,summary,'',walk,board,
- 'SNCB / NMBS 城際列車 IC · 車次待核實',
- '查停站表確認有 '+exit+'。車頭終點視乎班次，待核實。',
- exit,'建議揀直達班次，當日有冇直達仍待核實。',
- '按 Uitgang / Exit 指示到車站大堂，今段終點係車站。',demo[d][1][3][2]
-])
-function addTrain(d){
- const items=trip.days[d][1]
- if(!items.some(a=>a[2]===trains[d][2]) && items.at(-1)?.[2]===trains[d][15] && items.at(-1)[0]<trains[d][0]){
-  items.push([...trains[d]])
- }
-}
-if(!trip.trainVersion){
- trains.forEach((_,d)=>{if(trip.days[d])addTrain(d)})
- trip.trainVersion=1
- localStorage.setItem('be-trip-v1',JSON.stringify(trip))
-}
 function trainLinks(){
  const links=$('trains')
  links.replaceChildren()
@@ -119,7 +96,8 @@ function readPlan(raw){
    if(!Array.isArray(a)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(a[0])||!validText(a[1])||!validText(a[2])||a.some(v=>v!=null&&typeof v!=='string'))throw Error('活動需要時間、名稱及地圖地點')
   }
  }
- return {days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
+ new Intl.DateTimeFormat('en',{timeZone:data.zone||'Europe/Brussels'})
+ return {title:data.title||'Travel Companion',country:data.country??'Belgium',cities:data.cities||{},zone:data.zone||'Europe/Brussels',days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
 }
 $('importFile').onchange=async e=>{
  const file=e.target.files[0]
@@ -147,4 +125,50 @@ $('exportFile').onclick=()=>{
  link.href=URL.createObjectURL(new Blob([JSON.stringify(trip,null,2)],{type:'application/json'}))
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+
+function mapPlace(place){return trip.country?place+', '+trip.country:place}
+async function loadPublic(){
+ const response=await fetch('itinerary.json',{cache:'no-store'})
+ if(!response.ok)throw Error('行程讀取失敗')
+ const text=await response.text()
+ const plan=readPlan(text)
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
+ return {plan,encrypted:JSON.parse(text).encryptedNote,version:Array.from(new Uint8Array(hash)).join('-')}
+}
+async function boot(){
+ try{
+  const {plan,version,encrypted}=await loadPublic()
+  if(encrypted){ $('sharedNote').hidden=false; $('sharedNote').onclick=()=>openSharedNote(encrypted) }
+  const old=localStorage.getItem('be-trip-v1')
+  if(!old||localStorage.getItem('publicVersion')!==version){
+   if(old){
+    localStorage.setItem('be-trip-backup',old)
+    $('restore').hidden=false
+    if(!localStorage.getItem('publicVersion')&&!trip.changed&&!trip.trainVersion){
+     plan.start=trip.start||''
+     plan.season=trip.season||'auto'
+     plan.done=trip.done||[]
+    }
+   }
+   trip=plan
+   localStorage.setItem('be-trip-v1',JSON.stringify(plan))
+   localStorage.setItem('publicVersion',version)
+  }
+  const refresh=async()=>{
+   if(document.hidden||$('box').open||$('vault').open)return
+   try{if((await loadPublic()).version!==version)location.reload()}catch{}
+  }
+  document.addEventListener('visibilitychange',refresh)
+  setInterval(refresh,120000)
+ }catch{
+  $('notice').textContent='公開行程暫時讀取唔到，顯示本機或示例資料。'
+ }
+ $('season').value=trip.season||'auto'
+ $('start').value=trip.start||''
+ $('railHelp').hidden=trip.country!=='Belgium'
+ $('title').textContent=trip.title||'本機行程'
+ document.title=$('title').textContent+' · Travel Companion'
+ tick()
+ render()
 }
