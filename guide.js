@@ -36,13 +36,14 @@ function titles(node,item){
 function legFor(items,i){
  const item=items[i],previous=items[i-1],data=infoFor(item)
  const [, ,place,,,,,origin,walkIn,board,line,direction,exit,transfer,walkOut,anchor]=item
- const from=previous?.[2]||origin
+ const from=previous?.[2]||trip.days[day][2]||origin
  const custom=anchor===from && [walkIn,board,line,direction,exit,transfer,walkOut].some(Boolean)
  const transit=custom && [board,line,direction,exit,transfer,walkOut].some(Boolean)
  const walk=!custom && from && from===data.from
  const box=$('leg')
  box.replaceChildren()
- el('h3',box,'由上一站點去')
+ el('h3',box,i?'由上一站點去':'由酒店去第一站')
+ if(!i)el('button',box,'設定酒店起點').onclick=editHotel
  if(!from){
   el('div',box,'今日第一站 · 未提供起點，暫未有路線。')
   return
@@ -62,7 +63,7 @@ function legFor(items,i){
  if(transit&&trip.country==='Belgium')el('a',box,'查 SNCB 列車班次 ↗').href='https://www.belgiantrain.be/en'
  const url=new URL($('directions').href)
  url.searchParams.set('origin',mapPlace(from))
- if(walk)url.searchParams.set('travelmode','walking')
+ if(walk||(custom&&!transit))url.searchParams.set('travelmode','walking')
  if(transit)url.searchParams.set('travelmode','transit')
  $('directions').href=url.href
 }
@@ -97,7 +98,7 @@ function readPlan(raw){
   }
  }
  new Intl.DateTimeFormat('en',{timeZone:data.zone||'Europe/Brussels'})
- return {title:data.title||'Travel Companion',country:data.country??'Belgium',cities:data.cities||{},zone:data.zone||'Europe/Brussels',days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
+ return {demo:!!data.demo,title:data.title||'Travel Companion',country:data.country??'Belgium',cities:data.cities||{},zone:data.zone||'Europe/Brussels',days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
 }
 $('importFile').onchange=async e=>{
  const file=e.target.files[0]
@@ -139,6 +140,7 @@ async function loadPublic(){
 async function boot(){
  try{
   const {plan,version,encrypted}=await loadPublic()
+  if(plan.demo)$('sharedNote').textContent='🔐 解鎖訂房資料（示範）'
   if(encrypted){ $('sharedNote').hidden=false; $('sharedNote').onclick=()=>openSharedNote(encrypted) }
   const old=localStorage.getItem('be-trip-v1')
   if(!old||localStorage.getItem('publicVersion')!==version){
@@ -171,4 +173,17 @@ async function boot(){
  document.title=$('title').textContent+' · Travel Companion'
  tick()
  render()
+}
+
+function editHotel(){
+ const row=trip.days[day],first=row[1][0]
+ const address=row[2]||first?.[7]||''
+ form('設定今日酒店起點',['酒店名稱及地址'],[address],([next])=>{
+  row[2]=next
+  if(next!==address&&first){
+   first[7]=next
+   for(let j=8;j<=15;j++)first[j]=''
+  }
+  selected=0
+ })
 }

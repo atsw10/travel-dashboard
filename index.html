@@ -138,13 +138,14 @@ textarea{width:100%;min-height:78px;font:inherit;border:1px solid #ccc;border-ra
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
 <div id="tour"><div class="corner"></div><div class="corner"></div>
 <div id="switch"><button class="arrow" aria-label="上一日" onclick="moveDay(-1)">‹</button><button id="date" onclick="jump('days')"></button><button class="arrow" aria-label="下一日" onclick="moveDay(1)">›</button></div>
+<div style="position:relative;text-align:center"><button id="sharedNote" class="primary" hidden>🔐 解鎖訂房資料</button></div>
 <div id="trains"></div>
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
 <div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
 <div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><label>四季插畫<select id="season"><option value="auto">跟行程日期</option><option value="spring">🌸 春天微雨</option><option value="summer">☀️ 夏日晴天</option><option value="autumn">🍁 秋風紅葉</option><option value="winter">❄️ 冬夜飄雪</option></select></label><small id="weather"></small><small>當地時間　<b id="clock"></b><br><span id="title"></span></small></section><b id="summary"></b>
 <div style="margin:12px 0"><input type="file" id="importFile" accept=".json,application/json" hidden><button onclick="document.getElementById('importFile').click()">匯入 JSON</button> <button id="exportFile">匯出 JSON</button> <button id="restore">還原備份</button><br><small>只儲存喺本機瀏覽器。可先匯出範本，再匯入同格式行程。</small></div>
-<button id="sharedNote" hidden>🔐 解鎖行程密文</button>
+
 <button id="private">🔒 私人備註</button>
 <dialog id="vault" aria-label="私人備註">
 <h2>私人備註</h2>
@@ -185,7 +186,7 @@ const demo=[
  ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
 ]
 let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
-</script><script src="guide.js?v=public1"></script><script>
+</script><script src="guide.js?v=hotel2"></script><script>
 let selected=0,prevDay=-1
 function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
 function moveDay(step){day=(day+step+trip.days.length)%trip.days.length;render()}
@@ -348,14 +349,15 @@ function form(title,labels,values,submit,remove){
 }
 function edit(i){
  const items=trip.days[day][1]
- form(i==null?'新增行程':'編輯行程',['時間','活動','地圖搜尋地點','活動場景','英文地名（選填）','車站／站牌本地名稱（選填）','簡介（選填）','每日第一站起點','步行時間及路標／步行去站','上車站本地名','交通工具及路線號碼','車頭方向／終點','落車站本地名','轉車步驟（直達請填無）','落車後點行'],items[i]||[],values=>{
+ form(i==null?'新增行程':'編輯行程',['時間','活動','地圖搜尋地點','活動場景','英文地名（選填）','車站／站牌本地名稱（選填）','簡介（選填）','首站酒店（同日共用）','步行時間及路標／步行去站','上車站本地名','交通工具及路線號碼','車頭方向／終點','落車站本地名','轉車步驟（直達請填無）','落車後點行'],items[i]||[],values=>{
   const old=items[i]
+  if(i===0&&values[7]!==old?.[7])trip.days[day][2]=values[7]
   const changedLeg=values.slice(7).some((value,j)=>value!==(old?.[j+7]||''))
   items[i??items.length]=values
   const current=values
   items.sort((a,b)=>a[0].localeCompare(b[0]))
   selected=items.indexOf(current)
-  values[15]=changedLeg?(items[selected-1]?.[2]||values[7]):old?.[2]===values[2]?old?.[15]:null
+  values[15]=changedLeg?(items[selected-1]?.[2]||trip.days[day][2]||values[7]):old?.[2]===values[2]?old?.[15]:null
  },i==null?null:()=>items.splice(i,1))
 }
 function renameDay(add=false){

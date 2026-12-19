@@ -21,15 +21,15 @@
           "Grand Place",
           "",
           "廣場四周嘅公會大樓鋪滿金色雕飾，市政廳尖塔就喺其中一邊。企喺廣場中央比較各座山牆，再行近睇屋頂嘅雕像。",
+          "ibis Brussels off Grand Place, Rue du Marché aux Herbes 100, Brussels",
+          "步行約 3–5 分鐘。由酒店外嘅廣場沿 Rue de la Colline 落斜，行入大廣場。",
           "",
           "",
           "",
           "",
           "",
           "",
-          "",
-          "",
-          ""
+          "ibis Brussels off Grand Place, Rue du Marché aux Herbes 100, Brussels"
         ],
         [
           "10:30",
@@ -103,7 +103,8 @@
           "按 Uitgang / Exit 指示到車站大堂，今段終點係車站。",
           "Mont des Arts"
         ]
-      ]
+      ],
+      "ibis Brussels off Grand Place, Rue du Marché aux Herbes 100, Brussels"
     ],
     [
       "布魯日",
@@ -116,15 +117,15 @@
           "Market Square",
           "",
           "市集廣場一邊係彩色階梯山牆，另一邊係高聳嘅鐘樓。由中央雕像開始行一圈，比較各幢屋嘅屋頂輪廓。",
+          "Grand Hotel Casselbergh, Hoogstraat 6, Brugge",
+          "步行約 5–8 分鐘。沿 Hoogstraat 向 Burg 廣場行，經 Breidelstraat 進入 Markt。",
           "",
           "",
           "",
           "",
           "",
           "",
-          "",
-          "",
-          ""
+          "Grand Hotel Casselbergh, Hoogstraat 6, Brugge"
         ],
         [
           "10:30",
@@ -198,7 +199,8 @@
           "按 Uitgang / Exit 指示到車站大堂，今段終點係車站。",
           "Minnewater"
         ]
-      ]
+      ],
+      "Grand Hotel Casselbergh, Hoogstraat 6, Brugge"
     ],
     [
       "根特",
@@ -211,15 +213,15 @@
           "Saint Bavo’s Cathedral",
           "",
           "教堂入面有高聳拱頂同彩色玻璃，最出名係《根特祭壇畫》。欣賞畫作時可以留意珠寶、衣料同植物嘅細節。",
+          "ibis Gent Centrum St-Baafs Kathedraal, Limburgstraat 2, Gent",
+          "步行約 1–3 分鐘。由酒店行向 Sint-Baafsplein，沿教堂外牆行到正門。",
           "",
           "",
           "",
           "",
           "",
           "",
-          "",
-          "",
-          ""
+          "ibis Gent Centrum St-Baafs Kathedraal, Limburgstraat 2, Gent"
         ],
         [
           "11:00",
@@ -293,7 +295,8 @@
           "按 Uitgang / Exit 指示到車站大堂，今段終點係車站。",
           "Gravensteen"
         ]
-      ]
+      ],
+      "ibis Gent Centrum St-Baafs Kathedraal, Limburgstraat 2, Gent"
     ],
     [
       "安特衛普",
@@ -306,15 +309,15 @@
           "Antwerp Central Station",
           "Antwerpen-Centraal",
           "石造大堂嘅穹頂同月台上方嘅鋼架玻璃頂各有特色。先喺大階梯前望向大鐘，再到大堂側邊睇唔同樓層嘅鐵路結構。",
+          "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen",
+          "步行約 3–5 分鐘。由酒店橫過 Koningin Astridplein，認住車站圓頂，行入大堂。",
           "",
           "",
           "",
           "",
           "",
           "",
-          "",
-          "",
-          ""
+          "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen"
         ],
         [
           "10:30",
@@ -370,7 +373,15 @@
           "",
           "Grote Markt Antwerpen"
         ]
-      ]
+      ],
+      "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen"
     ]
-  ]
+  ],
+  "demo": true,
+  "encryptedNote": {
+    "v": 1,
+    "salt": "/fS/s6BAM4fc9MKK8Ls+6Q==",
+    "iv": "XVO0NFWSHgFpdUUO",
+    "ct": "HaW2YM5mNLOptao5zpsULaxA73UswZ9UO3uglEFcMRrrjPvBnifxmVW0yFaIiqq6KgTu0WspIZXAXo3hclfBGMgyNVHTYqh7z+ENj83CqdCLp6xJi3zS4Lb0W3VA9ceLmVnDQPTP8hm/Ep2uDpvWFOT3qmTy9dXpvxk/ZJ8DW2Kgwm6I6y83IizcAR2AyiHDM5lXoGPpk8MFvkw5A/NiRsLSnwsuvVKTsKbTna3VVXL/L8k/2hbRVkPFd4cnvZIjsd8kXVuUa7fX0MpTiGwpOCrkVLA9PVcUqvJfNWalqhXTNNzzE68VTXdH8PaNKArnVIB/+ziBIQ=="
+  }
 }
