@@ -98,7 +98,7 @@ function readPlan(raw){
   }
  }
  new Intl.DateTimeFormat('en',{timeZone:data.zone||'Europe/Brussels'})
- return {demo:!!data.demo,title:data.title||'Travel Companion',country:data.country??'Belgium',cities:data.cities||{},zone:data.zone||'Europe/Brussels',days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
+ return {journeys:Array.isArray(data.journeys)?data.journeys:[],demo:!!data.demo,title:data.title||'Travel Companion',country:data.country??'Belgium',cities:data.cities||{},zone:data.zone||'Europe/Brussels',days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
 }
 $('importFile').onchange=async e=>{
  const file=e.target.files[0]
@@ -186,4 +186,54 @@ function editHotel(){
   }
   selected=0
  })
+}
+
+function journeyCards(items,index){
+ const area=$('connections')
+ area.replaceChildren()
+ const available=(trip.journeys||[]).filter(j=>j.day===day && (j.edge==='first'?index===0:items[index]?.[2]===j.stop))
+ for(const j of available){
+  const panel=el('div',area)
+  panel.className='connection'
+  el('h3',panel,j.title)
+  if(trip.days[j.hotel]?.[2]!==j.anchor){
+   el('p',panel,'酒店起點已更改，原有接駁路線唔再適用。')
+   continue
+  }
+  for(const segment of j.legs){
+   const card=el('div',panel)
+   card.className='segment'
+   if(segment.simulated)el('small',card,'模擬 · 虛構資料，切勿用作乘車或登機')
+   el('b',card,segment.title)
+   el('div',card,segment.origin+' → '+segment.destination)
+   const steps=el('ol',card)
+   for(const step of segment.steps)el('li',steps,step)
+   if(segment.mode!=='flight'){
+    const a=el('a',card,'Google Maps · 呢段路線 ↗')
+    a.href='https://www.google.com/maps/dir/?'+new URLSearchParams({api:1,origin:segment.origin,destination:segment.destination,travelmode:segment.mode})
+    a.target='_blank'
+    a.rel='noopener'
+   }
+  }
+ }
+ area.hidden=!available.length
+ $('leg').before(area)
+ if(index!==0)$('directions').after(area)
+}
+function journeyLinks(){
+ const links=$('journeyLinks')
+ links.replaceChildren()
+ for(const j of trip.journeys||[]){
+  const items=trip.days[j.day]?.[1]
+  if(!items?.length)continue
+  const n=j.edge==='first'?0:items.findIndex(a=>a[2]===j.stop)
+  if(n<0)continue
+  el('button',links,j.title).onclick=()=>{
+   day=prevDay=j.day
+   selected=n
+   render()
+   jump('connections')
+  }
+ }
+ if(links.childElementCount)links.prepend(trip.demo?'全程交通 · 模擬':'全程交通')
 }

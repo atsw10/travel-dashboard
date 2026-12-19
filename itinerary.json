@@ -14,7 +14,7 @@
       "布魯塞爾",
       [
         [
-          "09:00",
+          "10:30",
           "布魯塞爾大廣場",
           "Grand Place, Brussels",
           "auto",
@@ -32,7 +32,7 @@
           "ibis Brussels off Grand Place, Rue du Marché aux Herbes 100, Brussels"
         ],
         [
-          "10:30",
+          "11:30",
           "皇家聖休伯特拱廊",
           "Galeries Royales Saint-Hubert",
           "auto",
@@ -50,7 +50,7 @@
           "Grand Place, Brussels"
         ],
         [
-          "12:30",
+          "13:00",
           "午餐 · 青口薯條",
           "Place Sainte-Catherine, Brussels",
           "auto",
@@ -92,7 +92,7 @@
           "walk",
           "Bruges Station",
           "Brugge",
-          "離開藝術之丘後，建議搭火車去下一日遊覽嘅布魯日。到站後可以喺站前廣場認路，翌日再入舊城。",
+          "轉往下一個城市，落車後繼續去酒店。下方有車站出口、步行路標同酒店地址。",
           "",
           "由藝術之丘花園下端沿 Carrefour de l’Europe 指示行去中央車站，預留約 5–10 分鐘。",
           "Bruxelles-Central / Brussel-Centraal",
@@ -100,7 +100,7 @@
           "查停站表確認有 Brugge。車頭終點視乎班次，待核實。",
           "Brugge",
           "建議揀直達班次，當日有冇直達仍待核實。",
-          "按 Uitgang / Exit 指示到車站大堂，今段終點係車站。",
+          "跟 Uitgang / Sortie 指示出站，下方有步行到酒店嘅路線。",
           "Mont des Arts"
         ]
       ],
@@ -188,7 +188,7 @@
           "walk",
           "Ghent Saint Peter’s Station",
           "Gent-Sint-Pieters",
-          "由布魯日搭火車去根特，留意聖彼得站同 Dampoort 係兩個唔同車站。出站前可以先睇大堂壁畫。",
+          "轉往下一個城市，落車後繼續去酒店。下方有車站出口、步行路標同酒店地址。",
           "",
           "由愛之湖南面石橋沿 Minnewaterpark 外圍向西行，經 Buiten Begijnenvest 到 Stationsplein，預留約 10–15 分鐘。",
           "Brugge",
@@ -196,7 +196,7 @@
           "查停站表確認有 Gent-Sint-Pieters。車頭終點視乎班次，待核實。",
           "Gent-Sint-Pieters",
           "建議揀直達班次，當日有冇直達仍待核實。",
-          "按 Uitgang / Exit 指示到車站大堂，今段終點係車站。",
+          "跟 Uitgang / Sortie 指示出站，下方有步行到酒店嘅路線。",
           "Minnewater"
         ]
       ],
@@ -284,7 +284,7 @@
           "walk",
           "Antwerp Central Station",
           "Antwerpen-Centraal",
-          "由根特東面嘅 Dampoort 站去安特衛普。留意要去中央車站，唔好提早喺 Antwerpen-Berchem 落車。",
+          "轉往下一個城市，落車後繼續去酒店。下方有車站出口、步行路標同酒店地址。",
           "",
           "由伯爵城堡經 Vrijdagmarkt 行向 Sint-Jacobs，沿 Steendam 過橋接 Dampoortstraat，循車站指示到 Gent-Dampoort，預留約 25–35 分鐘。",
           "Gent-Dampoort",
@@ -292,7 +292,7 @@
           "查停站表確認有 Antwerpen-Centraal。車頭終點視乎班次，待核實。",
           "Antwerpen-Centraal",
           "建議揀直達班次，當日有冇直達仍待核實。",
-          "按 Uitgang / Exit 指示到車站大堂，今段終點係車站。",
+          "跟 Uitgang / Sortie 指示出站，下方有步行到酒店嘅路線。",
           "Gravensteen"
         ]
       ],
@@ -383,5 +383,207 @@
     "salt": "/fS/s6BAM4fc9MKK8Ls+6Q==",
     "iv": "XVO0NFWSHgFpdUUO",
     "ct": "HaW2YM5mNLOptao5zpsULaxA73UswZ9UO3uglEFcMRrrjPvBnifxmVW0yFaIiqq6KgTu0WspIZXAXo3hclfBGMgyNVHTYqh7z+ENj83CqdCLp6xJi3zS4Lb0W3VA9ceLmVnDQPTP8hm/Ep2uDpvWFOT3qmTy9dXpvxk/ZJ8DW2Kgwm6I6y83IizcAR2AyiHDM5lXoGPpk8MFvkw5A/NiRsLSnwsuvVKTsKbTna3VVXL/L8k/2hbRVkPFd4cnvZIjsd8kXVuUa7fX0MpTiGwpOCrkVLA9PVcUqvJfNWalqhXTNNzzE68VTXdH8PaNKArnVIB/+ziBIQ=="
-  }
+  },
+  "journeys": [
+    {
+      "day": 0,
+      "edge": "first",
+      "title": "✈ 去程 · 倫敦 → 布魯塞爾酒店",
+      "hotel": 0,
+      "anchor": "ibis Brussels off Grand Place, Rue du Marché aux Herbes 100, Brussels",
+      "legs": [
+        {
+          "title": "去程航班",
+          "origin": "London Heathrow Airport (LHR)",
+          "destination": "Brussels Airport (BRU)",
+          "steps": [
+            "05:00 抵達倫敦希斯路機場 T2，辦理登機及安檢。",
+            "Brussels Airlines · SN 1234 · A12 閘口",
+            "06:30 倫敦起飛 → 08:35 布魯塞爾降落。時間以當地為準。",
+            "入境、領取行李後，跟 Trains / Treinen 指示落到 -1 層。"
+          ],
+          "mode": "flight",
+          "simulated": true
+        },
+        {
+          "title": "機場火車",
+          "origin": "Brussels Airport-Zaventem",
+          "destination": "Bruxelles-Central / Brussel-Centraal",
+          "steps": [
+            "09:30 · SNCB IC 8101 · 2 號月台",
+            "方向 Bruxelles-Midi / Brussel-Zuid · 直達，毋須轉車。",
+            "09:50 到中央車站落車，跟 Carrefour de l’Europe 出口指示。"
+          ],
+          "mode": "transit",
+          "simulated": true
+        },
+        {
+          "title": "步行到酒店",
+          "origin": "Bruxelles-Central / Brussel-Centraal",
+          "destination": "ibis Brussels off Grand Place, Rue du Marché aux Herbes 100, Brussels",
+          "steps": [
+            "09:55 出站，沿 Carrefour de l’Europe 向 Rue du Marché aux Herbes 行約 5–8 分鐘。",
+            "10:05 到酒店，向前台查詢寄存行李，再去大廣場。"
+          ],
+          "mode": "walking",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "day": 0,
+      "edge": "last",
+      "title": "🚆 Day 1 · Brugge → 酒店",
+      "hotel": 1,
+      "anchor": "Grand Hotel Casselbergh, Hoogstraat 6, Brugge",
+      "stop": "Brugge railway station",
+      "legs": [
+        {
+          "title": "城際火車",
+          "origin": "Bruxelles-Central / Brussel-Centraal",
+          "destination": "Brugge",
+          "steps": [
+            "17:32 · SNCB IC 8202 · 4 號月台",
+            "方向 Oostende · 直達，毋須轉車。",
+            "18:35 到站，帶齊行李落車。"
+          ],
+          "mode": "transit",
+          "simulated": true
+        },
+        {
+          "title": "車站到酒店",
+          "origin": "Brugge",
+          "destination": "Grand Hotel Casselbergh, Hoogstraat 6, Brugge",
+          "steps": [
+            "步行約 25–30 分鐘。由 Stationsplein 經 Oostmeers 到市中心，沿 Steenstraat 到 Markt，經 Breidelstraat 同 Burg 入 Hoogstraat。",
+            "到前台辦理入住。翌日第一站由呢間酒店出發。"
+          ],
+          "mode": "walking",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "edge": "last",
+      "title": "🚆 Day 2 · Gent-Sint-Pieters → 酒店",
+      "hotel": 2,
+      "anchor": "ibis Gent Centrum St-Baafs Kathedraal, Limburgstraat 2, Gent",
+      "stop": "Gent-Sint-Pieters railway station",
+      "legs": [
+        {
+          "title": "城際火車",
+          "origin": "Brugge",
+          "destination": "Gent-Sint-Pieters",
+          "steps": [
+            "18:05 · SNCB IC 8303 · 6 號月台",
+            "方向 Bruxelles-Midi · 直達，毋須轉車。",
+            "18:32 到站，帶齊行李落車。"
+          ],
+          "mode": "transit",
+          "simulated": true
+        },
+        {
+          "title": "車站到酒店",
+          "origin": "Gent-Sint-Pieters",
+          "destination": "ibis Gent Centrum St-Baafs Kathedraal, Limburgstraat 2, Gent",
+          "steps": [
+            "步行約 30–35 分鐘。由 Koningin Maria Hendrikaplein 經 Koningin Elisabethlaan、Kortrijksepoortstraat 同 Nederkouter，過橋後經 Kouter 行往主教座堂。",
+            "到前台辦理入住。翌日第一站由呢間酒店出發。"
+          ],
+          "mode": "walking",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "edge": "last",
+      "title": "🚆 Day 3 · Antwerpen-Centraal → 酒店",
+      "hotel": 3,
+      "anchor": "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen",
+      "stop": "Antwerpen-Centraal railway station",
+      "legs": [
+        {
+          "title": "城際火車",
+          "origin": "Gent-Dampoort",
+          "destination": "Antwerpen-Centraal",
+          "steps": [
+            "18:15 · SNCB IC 8404 · 1 號月台",
+            "方向 Antwerpen-Centraal · 直達，毋須轉車。",
+            "19:05 到站，帶齊行李落車。"
+          ],
+          "mode": "transit",
+          "simulated": true
+        },
+        {
+          "title": "車站到酒店",
+          "origin": "Antwerpen-Centraal",
+          "destination": "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen",
+          "steps": [
+            "步行約 3–5 分鐘。由車站大堂出 Koningin Astridplein，橫過廣場到酒店。",
+            "到前台辦理入住。翌日第一站由呢間酒店出發。"
+          ],
+          "mode": "walking",
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "edge": "last",
+      "title": "✈ 回程 · 酒店 → 機場 → 倫敦",
+      "hotel": 3,
+      "anchor": "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen",
+      "stop": "MAS Antwerpen",
+      "legs": [
+        {
+          "title": "河畔博物館返酒店",
+          "origin": "MAS Antwerpen",
+          "destination": "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen",
+          "steps": [
+            "16:30 離開 MAS，經 Italiëlei 向南行，到 De Keyserlei 轉向中央車站，再到廣場對面酒店。步行約 30–40 分鐘。",
+            "17:15 喺酒店取回寄存行李。"
+          ],
+          "mode": "walking",
+          "simulated": true
+        },
+        {
+          "title": "酒店到火車站",
+          "origin": "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen",
+          "destination": "Antwerpen-Centraal",
+          "steps": [
+            "17:30 橫過 Koningin Astridplein，步行約 3–5 分鐘到車站。對照大堂電子牌搵機場列車。"
+          ],
+          "mode": "walking",
+          "simulated": true
+        },
+        {
+          "title": "火車去機場",
+          "origin": "Antwerpen-Centraal",
+          "destination": "Brussels Airport-Zaventem",
+          "steps": [
+            "18:00 · SNCB IC 8505 · 23 號月台",
+            "方向 Bruxelles-Midi / Brussel-Zuid · 直達機場，毋須轉車。",
+            "18:35 喺 Brussels Airport-Zaventem 落車，跟 Departures 指示上離境大堂。"
+          ],
+          "mode": "transit",
+          "simulated": true
+        },
+        {
+          "title": "回程航班",
+          "origin": "Brussels Airport (BRU)",
+          "destination": "London Heathrow Airport (LHR)",
+          "steps": [
+            "辦理行李託運、安檢及出境手續。",
+            "Brussels Airlines · SN 4321 · B24 閘口",
+            "21:45 布魯塞爾起飛 → 22:00 倫敦抵達（當地時間）。",
+            "抵達 T2 後跟 Arrivals 指示入境，再到 Baggage Reclaim 領取行李。"
+          ],
+          "mode": "flight",
+          "simulated": true
+        }
+      ]
+    }
+  ]
 }

@@ -12,6 +12,12 @@ with sync_playwright() as pw:
         page.goto(f'http://127.0.0.1:{server.server_port}/')
         page.wait_for_selector("#route button")
         assert page.inner_text("#date").find("Day 1")>=0
+        assert "SN 1234" in page.inner_text("#connections")
+        for n,code in enumerate(["SN 1234","IC 8202","IC 8303","IC 8404","SN 4321"],1):
+            page.click(f"#journeyLinks button:nth-child({n})")
+            assert code in page.inner_text("#connections")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.click("#journeyLinks button:first-child")
         assert page.eval_on_selector("#switch","el=>getComputedStyle(el).transform")=="none"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert page.get_attribute('#view','data-scene')=='walk'

@@ -133,16 +133,17 @@ textarea{width:100%;min-height:78px;font:inherit;border:1px solid #ccc;border-ra
  #directions{width:100%;text-align:center;padding:10px}
  #wood b{white-space:nowrap}
 }
+#journeyLinks{position:relative;font-size:14px;text-align:center;font-weight:bold;padding:0 4%}#journeyLinks button{margin:3px;background:#70432b;color:white;padding:8px 12px;min-height:38px}#connections{flex:1 0 100%;min-width:0;scroll-margin-top:10px}#directions+#connections{order:6}.connection h3{margin:6px 0}.segment{padding:12px;margin:8px 0;border-radius:12px;background:#f7ecda}.segment small{color:#94351d;font-weight:bold}.segment b{display:block;font-size:18px}.segment ol{padding-left:1.5em;margin:6px 0}.segment a{display:inline-block}
 </style>
 <header><b><svg viewBox="0 0 80 32"><path fill="currentColor" d="M0 30 17 13 22 17 37 0 51 17 59 10 80 30 59 19 54 22 49 20 52 28 37 15 31 22 28 17 15 29 18 21Z"/></svg>Travel Companion</b>
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
 <div id="tour"><div class="corner"></div><div class="corner"></div>
 <div id="switch"><button class="arrow" aria-label="上一日" onclick="moveDay(-1)">‹</button><button id="date" onclick="jump('days')"></button><button class="arrow" aria-label="下一日" onclick="moveDay(1)">›</button></div>
 <div style="position:relative;text-align:center"><button id="sharedNote" class="primary" hidden>🔐 解鎖訂房資料</button></div>
-<div id="trains"></div>
+<div id="journeyLinks"></div><div id="trains"></div>
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
-<div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
+<div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="connections"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
 <div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><label>四季插畫<select id="season"><option value="auto">跟行程日期</option><option value="spring">🌸 春天微雨</option><option value="summer">☀️ 夏日晴天</option><option value="autumn">🍁 秋風紅葉</option><option value="winter">❄️ 冬夜飄雪</option></select></label><small id="weather"></small><small>當地時間　<b id="clock"></b><br><span id="title"></span></small></section><b id="summary"></b>
 <div style="margin:12px 0"><input type="file" id="importFile" accept=".json,application/json" hidden><button onclick="document.getElementById('importFile').click()">匯入 JSON</button> <button id="exportFile">匯出 JSON</button> <button id="restore">還原備份</button><br><small>只儲存喺本機瀏覽器。可先匯出範本，再匯入同格式行程。</small></div>
 
@@ -186,7 +187,7 @@ const demo=[
  ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
 ]
 let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
-</script><script src="guide.js?v=hotel2"></script><script>
+</script><script src="guide.js?v=journeys3"></script><script>
 let selected=0,prevDay=-1
 function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
 function moveDay(step){day=(day+step+trip.days.length)%trip.days.length;render()}
@@ -252,6 +253,7 @@ function showTour(city,items){
   el('div',$('meta'),'◇ '+place)
   $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapPlace(place))
   legFor(items,i)
+  journeyCards(items,i)
  })
  if(items.length){
   const cur=route.children[selected]
@@ -270,6 +272,7 @@ function save(){
 }
 function render(){
  trainLinks()
+ journeyLinks()
  const days=trip.days,[city,items]=days[day]
  showTour(city,items)
  $('summary').textContent=days.length+' 日 · '+days.flatMap(d=>d[1]).length+' 個行程'
