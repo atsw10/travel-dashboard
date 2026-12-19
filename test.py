@@ -13,10 +13,18 @@ with sync_playwright() as pw:
         page.wait_for_selector("#route button")
         assert page.inner_text("#date").find("Day 1")>=0
         assert "SN 1234" in page.inner_text("#connections")
+        page.wait_for_selector('#door summary')
+        assert '屋企' in page.inner_text('#door')
+        for i,key in enumerate(['Paddington','SN 1234','Bruxelles-Central','ibis'],1):
+            row=page.locator('#door details').nth(i-1)
+            row.locator('summary').click()
+            assert key in row.inner_text() and row.locator('ol').is_visible()
+            row.locator('summary').click()
         for n,code in enumerate(["SN 1234","IC 8202","IC 8303","IC 8404","SN 4321"],1):
             page.click(f"#journeyLinks button:nth-child({n})")
             assert code in page.inner_text("#connections")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert "屋企" in page.inner_text("#door") and "23:40" in page.inner_text("#connections")
         page.click("#journeyLinks button:first-child")
         assert page.eval_on_selector("#switch","el=>getComputedStyle(el).transform")=="none"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

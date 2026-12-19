@@ -143,7 +143,7 @@ async function boot(){
   if(plan.demo)$('sharedNote').textContent='🔐 解鎖訂房資料（示範）'
   if(encrypted){ $('sharedNote').hidden=false; $('sharedNote').onclick=()=>openSharedNote(encrypted) }
   const old=localStorage.getItem('be-trip-v1')
-  if(!old||localStorage.getItem('publicVersion')!==version){
+  if(!old||(!trip.journeys?.length&&plan.journeys.length&&!trip.changed)||localStorage.getItem('publicVersion')!==version){
    if(old){
     localStorage.setItem('be-trip-backup',old)
     $('restore').hidden=false
@@ -223,11 +223,24 @@ function journeyCards(items,index){
 function journeyLinks(){
  const links=$('journeyLinks')
  links.replaceChildren()
+ const door=$('door')
+ door.replaceChildren()
  for(const j of trip.journeys||[]){
   const items=trip.days[j.day]?.[1]
   if(!items?.length)continue
   const n=j.edge==='first'?0:items.findIndex(a=>a[2]===j.stop)
   if(n<0)continue
+  if(j.day===day && (day===0||j.edge==='last')){
+   el('h3',door,j.title+(j.legs.some(l=>l.simulated)?'（模擬，勿用作出行）':''))
+   if(trip.days[j.hotel]?.[2]!==j.anchor)el('p',door,'酒店已更改，請重新核對接駁。')
+   else for(const leg of j.legs){
+    const row=el('details',door)
+    el('summary',row,leg.summary||leg.title)
+    el('div',row,leg.origin+' → '+leg.destination)
+    const steps=el('ol',row)
+    for(const step of leg.steps)el('li',steps,step)
+   }
+  }
   el('button',links,j.title).onclick=()=>{
    day=prevDay=j.day
    selected=n

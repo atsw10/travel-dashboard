@@ -388,10 +388,22 @@
     {
       "day": 0,
       "edge": "first",
-      "title": "✈ 去程 · 倫敦 → 布魯塞爾酒店",
+      "title": "✈ 去程 · 屋企 → 機場 → 酒店",
       "hotel": 0,
       "anchor": "ibis Brussels off Grand Place, Rue du Marché aux Herbes 100, Brussels",
       "legs": [
+        {
+          "title": "屋企 → 希斯路機場 T2",
+          "origin": "Paddington Station, London",
+          "destination": "London Heathrow Airport (LHR)",
+          "steps": [
+            "04:10 由屋企附近嘅 Paddington Station 上預約車，直達希斯路機場 T2。",
+            "車程約 50 分鐘，05:00 喺離境大堂落車。"
+          ],
+          "mode": "driving",
+          "simulated": true,
+          "summary": "04:10 預約車 · Paddington → 希斯路 T2"
+        },
         {
           "title": "去程航班",
           "origin": "London Heathrow Airport (LHR)",
@@ -403,7 +415,8 @@
             "入境、領取行李後，跟 Trains / Treinen 指示落到 -1 層。"
           ],
           "mode": "flight",
-          "simulated": true
+          "simulated": true,
+          "summary": "06:30 SN 1234 · 倫敦 → 布魯塞爾"
         },
         {
           "title": "機場火車",
@@ -415,7 +428,8 @@
             "09:50 到中央車站落車，跟 Carrefour de l’Europe 出口指示。"
           ],
           "mode": "transit",
-          "simulated": true
+          "simulated": true,
+          "summary": "09:30 IC 8101 · 機場 → 布魯塞爾中央站"
         },
         {
           "title": "步行到酒店",
@@ -426,7 +440,8 @@
             "10:05 到酒店，向前台查詢寄存行李，再去大廣場。"
           ],
           "mode": "walking",
-          "simulated": true
+          "simulated": true,
+          "summary": "09:55 步行約 5–8 分鐘 → ibis 酒店"
         }
       ]
     },
@@ -532,7 +547,7 @@
     {
       "day": 3,
       "edge": "last",
-      "title": "✈ 回程 · 酒店 → 機場 → 倫敦",
+      "title": "✈ 回程 · 酒店 → 機場 → 屋企",
       "hotel": 3,
       "anchor": "Radisson Blu Astrid Hotel, Koningin Astridplein 7, Antwerpen",
       "stop": "MAS Antwerpen",
@@ -581,6 +596,17 @@
             "抵達 T2 後跟 Arrivals 指示入境，再到 Baggage Reclaim 領取行李。"
           ],
           "mode": "flight",
+          "simulated": true
+        },
+        {
+          "title": "希斯路機場 T2 → 屋企",
+          "origin": "London Heathrow Airport (LHR)",
+          "destination": "Paddington Station, London",
+          "steps": [
+            "22:50 領取行李後，去 T2 約定接車點上車。",
+            "預約車直達 Paddington Station，約 23:40 落車，再步行返附近屋企。"
+          ],
+          "mode": "driving",
           "simulated": true
         }
       ]

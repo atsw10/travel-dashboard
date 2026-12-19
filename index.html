@@ -134,13 +134,14 @@ textarea{width:100%;min-height:78px;font:inherit;border:1px solid #ccc;border-ra
  #wood b{white-space:nowrap}
 }
 #journeyLinks{position:relative;font-size:14px;text-align:center;font-weight:bold;padding:0 4%}#journeyLinks button{margin:3px;background:#70432b;color:white;padding:8px 12px;min-height:38px}#connections{flex:1 0 100%;min-width:0;scroll-margin-top:10px}#directions+#connections{order:6}.connection h3{margin:6px 0}.segment{padding:12px;margin:8px 0;border-radius:12px;background:#f7ecda}.segment small{color:#94351d;font-weight:bold}.segment b{display:block;font-size:18px}.segment ol{padding-left:1.5em;margin:6px 0}.segment a{display:inline-block}
+#door{position:relative;margin:8px auto;width:92%;max-width:840px;color:#502d1b;background:#fff9ee;border-radius:14px;box-shadow:0 1px 5px #69350942;font-size:15px;overflow-wrap:anywhere}#door h3{font-size:16px;margin:0;padding:8px 12px;color:#873820}#door details{border-top:1px solid #dfcbb5;padding:0 12px}#door summary{cursor:pointer;padding:9px 0;font-weight:bold}#door ol{padding-left:22px;line-height:1.6}
 </style>
 <header><b><svg viewBox="0 0 80 32"><path fill="currentColor" d="M0 30 17 13 22 17 37 0 51 17 59 10 80 30 59 19 54 22 49 20 52 28 37 15 31 22 28 17 15 29 18 21Z"/></svg>Travel Companion</b>
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
 <div id="tour"><div class="corner"></div><div class="corner"></div>
 <div id="switch"><button class="arrow" aria-label="上一日" onclick="moveDay(-1)">‹</button><button id="date" onclick="jump('days')"></button><button class="arrow" aria-label="下一日" onclick="moveDay(1)">›</button></div>
 <div style="position:relative;text-align:center"><button id="sharedNote" class="primary" hidden>🔐 解鎖訂房資料</button></div>
-<div id="journeyLinks"></div><div id="trains"></div>
+<section id="door"></section><div id="journeyLinks"></div><div id="trains"></div>
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
 <div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="connections"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
@@ -187,7 +188,7 @@ const demo=[
  ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
 ]
 let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
-</script><script src="guide.js?v=journeys3"></script><script>
+</script><script src="guide.js?v=door1"></script><script>
 let selected=0,prevDay=-1
 function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
 function moveDay(step){day=(day+step+trip.days.length)%trip.days.length;render()}
