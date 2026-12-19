@@ -25,7 +25,7 @@ demo.forEach(([,items],d)=>items.forEach((item,i)=>{
 }))
 function infoFor(item){
  const [,name,place,,english,local,summary]=item
- const base=stops.get(place)||{}
+ const base=stops.get(place)||{icon:item[9]?11:3}
  return {...base,zh:base.zh||name,en:english||base.en||place,station:local||base.station,description:summary||base.description||'自訂行程，未填簡介。可喺編輯行程補充景點特色同活動。'}
 }
 function titles(node,item){
@@ -49,6 +49,7 @@ function legFor(items,i){
  }
  el('b',box,(previous?infoFor(previous).zh:from)+' → '+data.zh)
  if(transit){
+  el('small',box,'建議 '+item[0]+' 離開上一站 · 並非列車開車時間')
   const dl=el('dl',box)
   for(const [key,value] of [['步行去站',walkIn],['上車站',board],['路線',line],['方向／終點',direction],['落車站',exit],['轉車',transfer],['落車後',walkOut]]){
    el('dt',dl,key)
@@ -58,9 +59,92 @@ function legFor(items,i){
  else if(walk) el('div',box,'步行約 '+data.duration+' 分鐘 · '+data.walk)
  else el('div',box,'未有呢段路線資料。可喺編輯行程補充。')
  el('small',box,transit?'未核實出行日路線、假期班次及月台，請以營運商公布為準。':'建議路線未按出行日核實，步行時間只供參考。')
+ if(transit)el('a',box,'查 SNCB 列車班次 ↗').href='https://www.belgiantrain.be/en'
  const url=new URL($('directions').href)
  url.searchParams.set('origin',from+', Belgium')
  if(walk)url.searchParams.set('travelmode','walking')
  if(transit)url.searchParams.set('travelmode','transit')
  $('directions').href=url.href
+}
+
+// Optional city-to-city legs. Times mark when to leave the attraction, never a train departure.
+const trains=[
+ ['17:00','布魯日站','Bruges Station','Brugge','Bruxelles-Central / Brussel-Centraal','由藝術之丘花園下端沿 Carrefour de l’Europe 指示行去中央車站，預留約 5–10 分鐘。','離開藝術之丘後，建議搭火車去下一日遊覽嘅布魯日。到站後可以喺站前廣場認路，翌日再入舊城。'],
+ ['17:30','根特聖彼得站','Ghent Saint Peter’s Station','Gent-Sint-Pieters','Brugge','由愛之湖南面石橋沿 Minnewaterpark 外圍向西行，經 Buiten Begijnenvest 到 Stationsplein，預留約 10–15 分鐘。','由布魯日搭火車去根特，留意聖彼得站同 Dampoort 係兩個唔同車站。出站前可以先睇大堂壁畫。'],
+ ['17:30','安特衛普中央車站','Antwerp Central Station','Antwerpen-Centraal','Gent-Dampoort','由伯爵城堡經 Vrijdagmarkt 行向 Sint-Jacobs，沿 Steendam 過橋接 Dampoortstraat，循車站指示到 Gent-Dampoort，預留約 25–35 分鐘。','由根特東面嘅 Dampoort 站去安特衛普。留意要去中央車站，唔好提早喺 Antwerpen-Berchem 落車。']
+].map(([time,zh,en,exit,board,walk,summary],d)=>[
+ time,'🚆 '+zh,exit+' railway station','walk',en,exit,summary,'',walk,board,
+ 'SNCB / NMBS 城際列車 IC · 車次待核實',
+ '查停站表確認有 '+exit+'。車頭終點視乎班次，待核實。',
+ exit,'建議揀直達班次，當日有冇直達仍待核實。',
+ '按 Uitgang / Exit 指示到車站大堂，今段終點係車站。',demo[d][1][3][2]
+])
+function addTrain(d){
+ const items=trip.days[d][1]
+ if(!items.some(a=>a[2]===trains[d][2]) && items.at(-1)?.[2]===trains[d][15] && items.at(-1)[0]<trains[d][0]){
+  items.push([...trains[d]])
+ }
+}
+if(!trip.trainVersion){
+ trains.forEach((_,d)=>{if(trip.days[d])addTrain(d)})
+ trip.trainVersion=1
+ localStorage.setItem('be-trip-v1',JSON.stringify(trip))
+}
+function trainLinks(){
+ const links=$('trains')
+ links.replaceChildren()
+ trip.days.forEach(([,items],d)=>items.forEach((a,i)=>{
+  if(!a[9]&&!a[10])return
+  const btn=el('button',links,'Day '+(d+1)+' · '+(a[12]||a[1]))
+  btn.onclick=()=>{
+   day=d
+   prevDay=d
+   selected=i
+   render()
+   jump('details')
+  }
+ }))
+ links.hidden=!links.childElementCount
+ if(!links.hidden)links.prepend('🚆 搭車建議')
+}
+
+function readPlan(raw){
+ const data=JSON.parse(raw)
+ const validText=value=>typeof value==='string'&&value.trim().length>0
+ if(!data||!Array.isArray(data.days)||!data.days.length)throw Error('需要最少一日行程')
+ if(data.start&&(!/^\d{4}-\d\d-\d\d$/.test(data.start)||new Date(data.start+'T00:00Z').toISOString().slice(0,10)!==data.start))throw Error('日期格式應為 YYYY-MM-DD')
+ for(const row of data.days){
+  if(!Array.isArray(row)||!validText(row[0])||!Array.isArray(row[1]))throw Error('每日需要城市及活動列表')
+  for(const a of row[1]){
+   if(!Array.isArray(a)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(a[0])||!validText(a[1])||!validText(a[2])||a.some(v=>v!=null&&typeof v!=='string'))throw Error('活動需要時間、名稱及地圖地點')
+  }
+ }
+ return {days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
+}
+$('importFile').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ e.target.value=''
+ try{
+  const next=readPlan(await file.text())
+  const preview=next.days.map(([city,items],n)=>'Day '+(n+1)+' · '+city+' · '+items.length+' 站').join('\n')
+  if(!confirm(preview+'\n\n匯入會取代呢個瀏覽器目前嘅行程及清單，舊版會自動備份。繼續？'))return
+  localStorage.setItem('be-trip-backup',JSON.stringify(trip))
+  localStorage.setItem('be-trip-v1',JSON.stringify(next))
+  location.reload()
+ }catch(err){alert('未能匯入：'+err.message)}
+}
+$('restore').hidden=!localStorage.getItem('be-trip-backup')
+$('restore').onclick=()=>{
+ if(confirm('還原上次匯入前嘅行程？')){
+  localStorage.setItem('be-trip-v1',localStorage.getItem('be-trip-backup'))
+  location.reload()
+ }
+}
+$('exportFile').onclick=()=>{
+ const link=document.createElement('a')
+ link.download='travel-companion.json'
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(trip,null,2)],{type:'application/json'}))
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }

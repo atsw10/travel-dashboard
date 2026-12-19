@@ -103,6 +103,7 @@ header{height:auto;flex-wrap:wrap;justify-content:space-around;padding:8px 0}hea
 #tour[data-season=winter]{background:linear-gradient(#f8fcff,#d9ecfc)}
 #tour[data-season=spring]{background:linear-gradient(#fffafa,#ffe7ee)}
 #tour[data-season=summer]{background:linear-gradient(#fffeee,#e8f6da)}
+#trains{position:relative;text-align:center;font-size:14px;font-weight:bold;color:#70412a}#trains button{margin:3px;padding:6px 10px;min-height:36px;background:#fffdf5;border:1px solid #caa789}#leg a{display:inline-block}
 #route{min-width:0;align-items:start}
 #route button{min-width:min(145px,41vw);overflow-wrap:anywhere}
 .english,.station{display:block;font:500 14px/1.35 Arial;color:#664737;white-space:normal;overflow-wrap:anywhere;margin:4px auto}
@@ -137,10 +138,12 @@ textarea{width:100%;min-height:78px;font:inherit;border:1px solid #ccc;border-ra
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
 <div id="tour"><div class="corner"></div><div class="corner"></div>
 <div id="switch"><button class="arrow" aria-label="上一日" onclick="moveDay(-1)">‹</button><button id="date" onclick="jump('days')"></button><button class="arrow" aria-label="下一日" onclick="moveDay(1)">›</button></div>
+<div id="trains"></div>
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
 <div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
 <div id="planner"><section id="prefs"><label>出發日期 <input type="date" id="start"></label><label>四季插畫<select id="season"><option value="auto">跟行程日期</option><option value="spring">🌸 春天微雨</option><option value="summer">☀️ 夏日晴天</option><option value="autumn">🍁 秋風紅葉</option><option value="winter">❄️ 冬夜飄雪</option></select></label><small id="weather"></small><small>布魯塞爾時間　<b id="clock"></b><br>示例行程可自由修改</small></section><b id="summary"></b>
+<div style="margin:12px 0"><input type="file" id="importFile" accept=".json,application/json" hidden><button onclick="document.getElementById('importFile').click()">匯入 JSON</button> <button id="exportFile">匯出 JSON</button> <button id="restore">還原備份</button><br><small>只儲存喺本機瀏覽器。可先匯出範本，再匯入同格式行程。</small></div>
 <nav id="days" aria-label="每日行程"></nav>
 <main><div><section><h2 id="city"></h2><button class="primary" onclick="edit()">＋ 新增行程</button></section>
 <div id="list"></div>
@@ -221,7 +224,7 @@ function showTour(city,items){
   if(i!==selected)return
   $('wood').textContent='Next Stop'
   el('b',$('wood'),name)
-  $('wood').append(time+' 到達')
+  $('wood').append(time+(items[i][9]?' 出發':' 到達'))
   picture($('badge'),icon)
   $('intro').replaceChildren()
   el('b',$('intro'),zh)
@@ -248,6 +251,7 @@ function save(){
  render()
 }
 function render(){
+ trainLinks()
  const days=trip.days,[city,items]=days[day]
  showTour(city,items)
  $('summary').textContent=days.length+' 日 · '+days.flatMap(d=>d[1]).length+' 個行程'+(trip.changed?'':'　示例')
@@ -268,7 +272,7 @@ function render(){
  if(!items.length)el('p',$('list'),'未有行程，新增第一站。')
  items.forEach(([time,name,place],i)=>{
   const row=el('article',$('list'))
-  el('time',row,time)
+  el('time',row,time+(items[i][9]?' 出發':''))
   const info=el('div',row)
   el('b',info,name)
   titles(info,items[i])

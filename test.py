@@ -72,6 +72,7 @@ with sync_playwright() as pw:
             assert theme+'-pets.webp' in page.eval_on_selector('#view','el=>getComputedStyle(el).backgroundImage')
         page.reload()
         assert page.input_value('#season')=='winter'
+        page.click("nav button:last-child")
         page.click("article:nth-child(2) button")
         page.click("#fields summary")
         for label,value in [("上車站本地名","Test A"),("車頭方向","Test Direction"),("落車站本地名","Test B")]:
@@ -79,6 +80,18 @@ with sync_playwright() as pw:
         page.click("form .primary")
         assert page.locator("#leg dd").all_inner_texts()[1:5]==["Test A","待核實","Test Direction","Test B"]
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        for n,station in enumerate(["Brugge","Gent-Sint-Pieters","Antwerpen-Centraal"],1):
+            page.click(f"#trains button:nth-child({n})")
+            assert page.inner_text("#intro .station")==station
+            assert page.locator("#leg dd").all_inner_texts()[4]==station
+        assert page.evaluate("readPlan(JSON.stringify(trip)).days.length") == 4
+        page.once("dialog",lambda d:d.accept())
+        page.set_input_files("#importFile",dict(name="trip.json",mimeType="application/json",buffer=b'{"days":[["New",[["12:00","Lunch","Cafe"]]]]}'))
+        page.wait_for_selector("#restore")
+        assert page.inner_text("#city")=="New"
+        page.once("dialog",lambda d:d.accept())
+        page.click("#restore")
+        page.wait_for_selector("#trains button")
         page.close()
         print(w,h,'passed')
     browser.close()
