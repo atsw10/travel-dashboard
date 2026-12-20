@@ -25,7 +25,7 @@ demo.forEach(([,items],d)=>items.forEach((item,i)=>{
 }))
 function infoFor(item){
  const [,name,place,,english,local,summary]=item
- const base=stops.get(place)||{icon:item[9]?11:3}
+ const base=stops.get(place)||{icon:item[9]?11:3,symbol:item[9]?'🚆':/jazz|music village/i.test(place)?'🎷':/restaurant|餐|午飯|晚飯/i.test(name+' '+place)?'🍴':/museum|博物館/i.test(name+' '+place)?'🏛️':/wintercircus/i.test(place)?'💡':/de krook/i.test(place)?'📚':/atomium/i.test(place)?'⚛️':/market|市集|bourse|sainte-catherine/i.test(name+' '+place)?'🎄':/station|車站|midi|central|pancras/i.test(name+' '+place)?'🚉':/graffiti/i.test(place)?'🎨':'📍'}
  return {...base,zh:base.zh||name,en:english||base.en||place,station:local||base.station,description:summary||base.description||'自訂行程，未填簡介。可喺編輯行程補充景點特色同活動。'}
 }
 function titles(node,item){
@@ -42,15 +42,15 @@ function legFor(items,i){
  const walk=!custom && from && from===data.from
  const box=$('leg')
  box.replaceChildren()
- el('h3',box,i?'由上一站點去':'由酒店去第一站')
- if(!i)el('button',box,'設定酒店起點').onclick=editHotel
+ el('h3',box,i?'由上一站點去':'由今日起點去第一站')
+ if(!i)el('button',box,'設定今日起點（本機）').onclick=editHotel
  if(!from){
   el('div',box,'今日第一站 · 未提供起點，暫未有路線。')
   return
  }
- el('b',box,(previous?infoFor(previous).zh:from)+' → '+data.zh)
+ el('b',box,(previous?infoFor(previous).zh:(from==='PRIVATE_MEETING_POINT'?'私人集合點':from))+' → '+data.zh)
  if(transit){
-  el('small',box,'建議 '+item[0]+' 離開上一站 · 並非列車開車時間')
+  el('small',box,'行程時間 '+item[0]+' · 以景點簡介所列出發／到達時間為準，非指定班次。')
   const dl=el('dl',box)
   for(const [key,value] of [['步行去站',walkIn],['上車站',board],['路線',line],['方向／終點',direction],['落車站',exit],['轉車',transfer],['落車後',walkOut]]){
    el('dt',dl,key)
@@ -60,10 +60,27 @@ function legFor(items,i){
  else if(walk) el('div',box,'步行約 '+data.duration+' 分鐘 · '+data.walk)
  else el('div',box,'未有呢段路線資料。可喺編輯行程補充。')
  el('small',box,transit?'未核實出行日路線、假期班次及月台，請以營運商公布為準。':'建議路線未按出行日核實，步行時間只供參考。')
- if(transit&&trip.country==='Belgium')el('a',box,'查 SNCB 列車班次 ↗').href='https://www.belgiantrain.be/en'
+ const sourceLinks=[
+ [/Eurostar|St Pancras/i,'Eurostar 報到及交通公告','https://www.eurostar.com/uk-en/travel-info/travel-updates'],
+ [/SNCB/i,'SNCB 班次及車票','https://www.belgiantrain.be/en'],
+ [/De Lijn/i,'De Lijn 路線查詢','https://www.delijn.be/en/'],
+ [/STIB/i,'STIB 市內交通','https://www.stib-mivb.be/'],
+ [/Wintercircus/i,'Wintercircus 營業時間','https://www.wintercircus.be/en/practical/visit-us'],
+ [/De Krook/i,'De Krook 營業時間','https://visit.gent.be/nl/zien-doen/de-krook'],
+ [/Design Museum Gent/i,'Design Museum Gent 門票及時間','https://designmuseumgent.be/en/visit'],
+ [/Aux Armes de Bruxelles/i,'Aux Armes de Bruxelles 餐牌','https://auxarmesdebruxelles.com/en/menu/'],
+ [/The Music Village/i,'23號 Jazz 演出及門票','https://www.themusicvillage.com/en/concerts/2026-12-23-20-30'],
+ [/Sewer Museum/i,'Sewer Museum 營業時間','https://sewermuseum.brussels/plan-your-visit/'],
+ [/Atomium/i,'Atomium 購票及開放時間','https://atomium.be/atomium-opening_hours'],
+ [/Design Museum Brussels/i,'Design Museum Brussels 開放時間','https://designmuseum.brussels/en/visit-prices/'],
+ [/市集|Christmas Market|Sainte-Catherine/i,'Brussels Winter Wonders','https://www.brussels.be/winter-wonders'],
+ [/Korenmarkt/i,'Ghent Winterfestivities','https://gentsewinterfeesten.be/faq'],
+ [/Paddington|GWR|Boxing Day/i,'英國 Boxing Day 鐵路公告','https://www.nationalrail.co.uk/engineering-works/major-engineering-work-london-paddington-20261226/']
+ ]
+ for(const [pattern,title,href] of sourceLinks){if(pattern.test([item[1],item[2],item[6],item[10]].join(' '))){const a=el('a',box,title);a.href=href;a.target='_blank';a.rel='noopener'}}
  const url=new URL($('directions').href)
- url.searchParams.set('origin',mapPlace(from))
- if(walk||(custom&&!transit))url.searchParams.set('travelmode','walking')
+ if(from!=='PRIVATE_MEETING_POINT'&&place!=='PRIVATE_MEETING_POINT'&&from!==place)url.searchParams.set('origin',mapPlace(from))
+ if(walk||(custom&&!transit&&from!=='PRIVATE_MEETING_POINT'&&place!=='PRIVATE_MEETING_POINT'))url.searchParams.set('travelmode','walking');if(from==='PRIVATE_MEETING_POINT'||place==='PRIVATE_MEETING_POINT')url.searchParams.set('travelmode','driving')
  if(transit)url.searchParams.set('travelmode','transit')
  $('directions').href=url.href
 }
@@ -72,8 +89,8 @@ function trainLinks(){
  const links=$('trains')
  links.replaceChildren()
  trip.days.forEach(([,items],d)=>items.forEach((a,i)=>{
-  if(!a[9]&&!a[10])return
-  const btn=el('button',links,'Day '+(d+1)+' · '+(a[12]||a[1]))
+  if(d!==day||(!a[9]&&!a[10]))return
+  const btn=el('button',links,a[0]+' · '+(a[4]||a[1]))
   btn.onclick=()=>{
    day=d
    prevDay=d
@@ -128,20 +145,18 @@ $('exportFile').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }
 
-function mapPlace(place){return trip.country?place+', '+trip.country:place}
+function mapPlace(place){return /(?:,\s*(UK|United Kingdom|Belgium))$/i.test(place)?place:trip.country?place+', '+trip.country:place}
 async function loadPublic(){
  const response=await fetch('itinerary.json',{cache:'no-store'})
  if(!response.ok)throw Error('行程讀取失敗')
  const text=await response.text()
  const plan=readPlan(text)
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
- return {plan,encrypted:JSON.parse(text).encryptedNote,version:Array.from(new Uint8Array(hash)).join('-')}
+ return {plan,version:Array.from(new Uint8Array(hash)).join('-')}
 }
 async function boot(){
  try{
-  const {plan,version,encrypted}=await loadPublic()
-  if(plan.demo)$('sharedNote').textContent='🔐 解鎖訂房資料（示範）'
-  if(encrypted){ $('sharedNote').hidden=false; $('sharedNote').onclick=()=>openSharedNote(encrypted) }
+  const {plan,version}=await loadPublic()
   const old=localStorage.getItem('be-trip-v1')
   if(!old||(!trip.journeys?.length&&plan.journeys.length&&!trip.changed)||localStorage.getItem('publicVersion')!==version){
    if(old){
@@ -178,7 +193,7 @@ async function boot(){
 function editHotel(){
  const row=trip.days[day],first=row[1][0]
  const address=row[2]||first?.[7]||''
- form('設定今日酒店起點',['酒店名稱及地址'],[address],([next])=>{
+ form('設定今日起點',['地點名稱及地址'],[address],([next])=>{
   row[2]=next
   if(next!==address&&first){
    first[7]=next
@@ -223,24 +238,11 @@ function journeyCards(items,index){
 function journeyLinks(){
  const links=$('journeyLinks')
  links.replaceChildren()
- const door=$('door')
- door.replaceChildren()
  for(const j of trip.journeys||[]){
   const items=trip.days[j.day]?.[1]
   if(!items?.length)continue
   const n=j.edge==='first'?0:items.findIndex(a=>a[2]===j.stop)
   if(n<0)continue
-  if(j.day===day && (day===0||j.edge==='last')){
-   el('h3',door,j.title+(j.legs.some(l=>l.simulated)?'（模擬，勿用作出行）':''))
-   if(trip.days[j.hotel]?.[2]!==j.anchor)el('p',door,'酒店已更改，請重新核對接駁。')
-   else for(const leg of j.legs){
-    const row=el('details',door)
-    el('summary',row,leg.summary||leg.title)
-    el('div',row,leg.origin+' → '+leg.destination)
-    const steps=el('ol',row)
-    for(const step of leg.steps)el('li',steps,step)
-   }
-  }
   el('button',links,j.title).onclick=()=>{
    day=prevDay=j.day
    selected=n
@@ -250,3 +252,4 @@ function journeyLinks(){
  }
  if(links.childElementCount)links.prepend(trip.demo?'全程交通 · 模擬':'全程交通')
 }
+

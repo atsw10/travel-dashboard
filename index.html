@@ -135,13 +135,32 @@ textarea{width:100%;min-height:78px;font:inherit;border:1px solid #ccc;border-ra
 }
 #journeyLinks{position:relative;font-size:14px;text-align:center;font-weight:bold;padding:0 4%}#journeyLinks button{margin:3px;background:#70432b;color:white;padding:8px 12px;min-height:38px}#connections{flex:1 0 100%;min-width:0;scroll-margin-top:10px}#directions+#connections{order:6}.connection h3{margin:6px 0}.segment{padding:12px;margin:8px 0;border-radius:12px;background:#f7ecda}.segment small{color:#94351d;font-weight:bold}.segment b{display:block;font-size:18px}.segment ol{padding-left:1.5em;margin:6px 0}.segment a{display:inline-block}
 #door{position:relative;margin:8px auto;width:92%;max-width:840px;color:#502d1b;background:#fff9ee;border-radius:14px;box-shadow:0 1px 5px #69350942;font-size:15px;overflow-wrap:anywhere}#door h3{font-size:16px;margin:0;padding:8px 12px;color:#873820}#door details{border-top:1px solid #dfcbb5;padding:0 12px}#door summary{cursor:pointer;padding:9px 0;font-weight:bold}#door ol{padding-left:22px;line-height:1.6}
+/* Keep the route and transport choices usable on narrow screens. */
+#journeyLinks:empty,#trains:empty{display:none}
+#route .symbol,#badge.symbol{background:#fff9ee;display:grid;place-items:center;font-size:clamp(28px,4vw,64px);line-height:1}
+#badge.symbol{font-size:clamp(23px,3vw,42px)}
+#route button{min-width:0;flex:0 0 max(20%,142px)}
+#trains{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;padding:6px 3%}
+#trains button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#route button .english{font-size:clamp(12px,1vw,15px)}
+#leg a{display:inline-block;margin:4px 8px 4px 0}
+@media(max-width:650px) and (orientation:portrait){
+ #route button{flex:0 0 42%;min-width:0}
+ #route .symbol{font-size:32px}
+ #date .english{font-size:12px}
+ #route button:not(:last-child):before,#route button:not(:last-child):after{top:9vw}
+ #wood b{white-space:normal;max-width:65%;font-size:12px}
+ #wood{height:auto;min-height:44px}
+ #intro .english{overflow-wrap:anywhere}
+ #leg dl{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+ #leg dd{overflow-wrap:anywhere}
+}
 </style>
 <header><b><svg viewBox="0 0 80 32"><path fill="currentColor" d="M0 30 17 13 22 17 37 0 51 17 59 10 80 30 59 19 54 22 49 20 52 28 37 15 31 22 28 17 15 29 18 21Z"/></svg>Travel Companion</b>
 <button onclick="jump('planner')">▦　Day Plan</button><button onclick="jump('list')">🗺　Map Links</button><button onclick="jump('prefs')">⚙　Settings</button></header>
 <div id="tour"><div class="corner"></div><div class="corner"></div>
 <div id="switch"><button class="arrow" aria-label="上一日" onclick="moveDay(-1)">‹</button><button id="date" onclick="jump('days')"></button><button class="arrow" aria-label="下一日" onclick="moveDay(1)">›</button></div>
-<div style="position:relative;text-align:center"><button id="sharedNote" class="primary" hidden>🔐 解鎖訂房資料</button></div>
-<section id="door"></section><div id="journeyLinks"></div><div id="trains"></div>
+<div id="journeyLinks"></div><div id="trains"></div>
 <div id="route"></div>
 <div id="view"><div id="wood"></div></div>
 <div id="details"><div class="pic" id="badge"></div><div id="intro"></div><div id="meta"></div><div id="connections"></div><div id="leg" aria-live="polite"></div><a id="directions" target="_blank" rel="noopener">📍 開啟 Google Maps 導航 ↗</a></div></div>
@@ -187,14 +206,802 @@ const demo=[
  ['根特',[['09:30','聖巴夫主教座堂','Sint-Baafskathedraal Gent'],['11:00','聖米迦勒橋','Sint-Michielsbrug Gent'],['13:00','香草河岸','Graslei'],['15:00','伯爵城堡','Gravensteen']]],
  ['安特衛普',[['09:00','中央車站','Antwerpen-Centraal'],['10:30','聖母大教堂','Onze-Lieve-Vrouwekathedraal Antwerpen'],['12:30','大廣場','Grote Markt Antwerpen'],['15:00','河畔博物館','MAS Antwerpen']]]
 ]
-let trip=JSON.parse(localStorage.getItem('be-trip-v1'))||{days:demo,done:[]},day=0
-</script><script src="guide.js?v=door1"></script><script>
+let trip; try {trip=JSON.parse(localStorage.getItem('be-trip-v1'))}catch{}; if(!trip||trip.demo||!Array.isArray(trip.days)||!trip.days.length)trip={
+  "title": "比利時聖誕旅行 · Brussels & Ghent · Final Review",
+  "country": "Belgium",
+  "zone": "Europe/Brussels",
+  "cities": {
+    "布魯塞爾 · 抵達": "Brussels",
+    "根特＋布魯塞爾晚餐": "Ghent → Brussels",
+    "布魯塞爾 · 平安夜": "Brussels",
+    "布魯塞爾 · 聖誕日": "Brussels / Heysel",
+    "布魯塞爾 · 回程": "Brussels → London"
+  },
+  "start": "2026-12-22",
+  "season": "winter",
+  "demo": false,
+  "days": [
+    [
+      "布魯塞爾 · 抵達",
+      [
+        [
+          "00:00",
+          "英國去程 · 朋友集合點（時間待定）",
+          "PRIVATE_MEETING_POINT",
+          "walk",
+          "Private meeting point",
+          "",
+          "先自行駕車到朋友屋企，四人轉乘大車往 London St Pancras。確實集合時間／地址按私人聯絡安排；倒推車程及塞車緩衝，目標11:30–11:45到 St Pancras。",
+          "",
+          "自行使用私人地址導航；不在公開網站顯示地址。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "PRIVATE_MEETING_POINT"
+        ],
+        [
+          "11:30",
+          "倫敦 St Pancras 報到（英國時間）",
+          "London St Pancras International, London, UK",
+          "walk",
+          "London St Pancras",
+          "",
+          "建議11:30–11:45到站。Eurostar Standard/Plus 通常需提前75分鐘；以車票報到要求為準。護照、車票、行李安檢及出境手續。",
+          "",
+          "從私人集合點四人同行駕車去 London St Pancras；地址及開車時間留在私人備註，倒推足夠車程和塞車緩衝。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "PRIVATE_MEETING_POINT"
+        ],
+        [
+          "13:04",
+          "Eurostar 去 Brussels（英國出發時間）",
+          "Bruxelles-Midi / Brussel-Zuid, Brussels",
+          "walk",
+          "Eurostar · Brussels Midi",
+          "Bruxelles-Midi / Brussel-Zuid",
+          "已訂行程：倫敦13:04出發，布魯塞爾當地16:05到達（快英國1小時）。車號、月台及取消通知以最新車票及 Eurostar App 為準。",
+          "",
+          "入 Eurostar departure lounge 後留意電子屏及廣播",
+          "London St Pancras International",
+          "Eurostar",
+          "Brussels Midi / Zuid",
+          "Bruxelles-Midi / Brussel-Zuid",
+          "直達",
+          "到站後跟 Sortie / Uitgang 出口；不必再辦入境，保管行李。",
+          "London St Pancras International, London, UK"
+        ],
+        [
+          "17:00",
+          "酒店放行李／休息（預計）",
+          "Anneessens, Brussels",
+          "walk",
+          "Anneessens area",
+          "",
+          "全程以 Brussels 市中心為基地，不轉酒店。為保護私隱，公開地圖以 Anneessens 作酒店附近定位；實際酒店地址自行在手機導航。Midi附近 Tram 4/10 改用 Rue Couverte 地面站；天雨或大行李可搭的士。",
+          "",
+          "出站後視乎行李步行約20–30分鐘，或直接叫的士到酒店；不要去機場。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Bruxelles-Midi / Brussel-Zuid, Brussels"
+        ],
+        [
+          "18:00",
+          "Grand Place 聖誕燈光",
+          "Grand Place, Brussels",
+          "walk",
+          "Grand Place",
+          "",
+          "大廣場作城市圓心，不安排入內參觀古蹟；看聖誕樹及燈光。",
+          "",
+          "由 Anneessens 向東北，沿 Rue du Midi／市中心街道步行約8–12分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "18:30",
+          "Bourse／De Brouckère",
+          "Place de la Bourse, Brussels",
+          "walk",
+          "Bourse / Beurs",
+          "",
+          "舊交易所正門作集合點；可向北順路看看 De Brouckère 與 Rue Neuve 購物街。",
+          "",
+          "往西北沿 Rue au Beurre，再跟 Bourse 指示，約5分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Grand Place, Brussels"
+        ],
+        [
+          "19:00",
+          "Sainte-Catherine 市集＋晚飯",
+          "Place Sainte-Catherine, Brussels",
+          "meal",
+          "Sainte-Catherine",
+          "",
+          "Winter Wonders 市集今天12:00–22:00。沿舊魚市場試小食或找餐廳；自由活動。",
+          "",
+          "向西北經 Rue Paul Devaux、Rue Sainte-Catherine，約5–10分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place de la Bourse, Brussels"
+        ],
+        [
+          "21:00",
+          "返回住宿區",
+          "Anneessens, Brussels",
+          "walk",
+          "Anneessens area",
+          "",
+          "早些休息，翌日去 Ghent。",
+          "",
+          "步行約15–20分鐘；若搭 Tram 4/10，按 STIB 當時路線查返 Anneessens。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place Sainte-Catherine, Brussels"
+        ]
+      ],
+      "PRIVATE_MEETING_POINT"
+    ],
+    [
+      "根特＋布魯塞爾晚餐",
+      [
+        [
+          "08:45",
+          "出發去中央火車站",
+          "Bruxelles-Central / Brussel-Centraal, Brussels",
+          "walk",
+          "Brussels Central",
+          "",
+          "早餐後出門，買兩張各自的 SNCB 二等來回票，目的地 Gent-Sint-Pieters（並非 Gent-Dampoort）；上車前買票。目標09:15–09:30直達班次，班次與月台當日查 SNCB App。",
+          "",
+          "由 Anneessens 方向行去 Grand Place 再往東，預留15–20分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "10:10",
+          "抵達 Gent-Sint-Pieters（預計）",
+          "Gent-Sint-Pieters station, Ghent",
+          "walk",
+          "Gent-Sint-Pieters",
+          "Gent-Sint-Pieters",
+          "SNCB 公布 Brussels–Ghent 一般直達約36分鐘；09:15–09:30為目標而非已核實車次。落車看 De Lijn 電車指示。",
+          "",
+          "查看大堂 Departures / Vertrek 牌",
+          "Bruxelles-Central / Brussel-Centraal",
+          "SNCB IC",
+          "確認停 Gent-Sint-Pieters；通常往 Brugge/Oostende 等方向，但以停站表為準",
+          "Gent-Sint-Pieters",
+          "直達",
+          "跟站內 Uitgang / Tram 指示到地面電車月台。",
+          "Bruxelles-Central / Brussel-Centraal, Brussels"
+        ],
+        [
+          "10:40",
+          "Wintercircus 科技創業中心",
+          "Wintercircus, Lammerstraat 13, Ghent",
+          "walk",
+          "Wintercircus",
+          "Vogelmarkt",
+          "只參觀公共 Arena（舊馬戲團／車房活化）；23號特別營業時間仍待確認，官網目前只公布至20號。若未開就先去 De Krook。",
+          "",
+          "出站跟 Tram 指示；12月工程下往市中心 T1 在2號月台（現場再確認）",
+          "Gent Sint-Pietersstation",
+          "De Lijn T1",
+          "Stelplaats Gentbrugge（經 Kouter、Zuid；勿跟舊 Evergem 指示）",
+          "Vogelmarkt",
+          "直達；用 De Lijn App 核對",
+          "落車行向 Lammerstraat 13，約5–10分鐘。",
+          "Gent-Sint-Pieters station, Ghent"
+        ],
+        [
+          "11:25",
+          "De Krook 現代圖書館",
+          "De Krook, Miriam Makebaplein 1, Ghent",
+          "walk",
+          "De Krook",
+          "",
+          "Visit Gent 列23號10:00–12:00、13:00–17:00；12點前走。若關門，欣賞建築外部，不等重開。",
+          "",
+          "從公共 Arena 向 Miriam Makebaplein 2 西面出口走；圖書館就在旁邊，約2–5分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Wintercircus, Lammerstraat 13, Ghent"
+        ],
+        [
+          "12:05",
+          "Ghent 午餐＋聖誕市集",
+          "Korenmarkt, Ghent",
+          "meal",
+          "Korenmarkt",
+          "",
+          "市場12:00開始；快速午餐，留時間給 Design Museum。不要為古堡／教堂排隊。",
+          "",
+          "沿市中心方向經 Kouter 步行10–15分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "De Krook, Miriam Makebaplein 1, Ghent"
+        ],
+        [
+          "13:05",
+          "Design Museum Gent",
+          "Design Museum Gent, Drabstraat 10, Ghent",
+          "walk",
+          "Design Museum Gent",
+          "",
+          "23日適用聖誕學校假期開放10:00–18:00（平時星期三關閉，但假期例外）；成人€15，建議13:00時段預購或現場查。新翼可免費參觀。最遲14:15離開。",
+          "",
+          "由 Korenmarkt 向西近 Graslei／Drabstraat，約5–8分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Korenmarkt, Ghent"
+        ],
+        [
+          "14:25",
+          "Graffiti Street 快速探索",
+          "Werregarenstraat, Ghent",
+          "walk",
+          "Werregarenstraat",
+          "",
+          "戶外塗鴉街；若前面延誤，呢站同市集可縮短或略過，晚飯優先。14:45開始離開市中心。",
+          "",
+          "向東入 Werregarenstraat，步行約7–10分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Design Museum Gent, Drabstraat 10, Ghent"
+        ],
+        [
+          "15:20",
+          "抵達 Ghent 火車站（目標）",
+          "Gent-Sint-Pieters station, Ghent",
+          "walk",
+          "Gent-Sint-Pieters",
+          "Gent Sint-Pietersstation",
+          "務必14:45開始返站，目標15:30–16:00內搭直達 IC；如果電車延誤，可叫的士或預留30–40分鐘步行。",
+          "",
+          "行約10–15分鐘到 Koophandelsplein／Vogelmarkt 的 T1 站，查實際站牌",
+          "Koophandelsplein 或 Vogelmarkt",
+          "De Lijn T1",
+          "Flanders Expo（確認停 Gent Sint-Pietersstation）",
+          "Gent Sint-Pietersstation",
+          "直達，若改道以 De Lijn App 為準",
+          "跟 Treinen / Trains 進站，檢查 Brussels 停站及月台。",
+          "Werregarenstraat, Ghent"
+        ],
+        [
+          "16:35",
+          "返 Brussels Central（目標最遲17:00）",
+          "Bruxelles-Central / Brussel-Centraal, Brussels",
+          "walk",
+          "Brussels Central",
+          "Bruxelles-Central / Brussel-Centraal",
+          "車程約36分鐘。目標15:30–16:00開車；若延誤，直接由 Central 去餐廳，不必先返酒店。",
+          "",
+          "提早到月台",
+          "Gent-Sint-Pieters",
+          "SNCB IC",
+          "確認停 Bruxelles-Central / Brussel-Centraal",
+          "Bruxelles-Central / Brussel-Centraal",
+          "直達",
+          "往 Carrefour de l’Europe / Grand Place 方向出站。",
+          "Gent-Sint-Pieters station, Ghent"
+        ],
+        [
+          "17:00",
+          "酒店附近休息／換衫（可略過）",
+          "Anneessens, Brussels",
+          "walk",
+          "Anneessens area",
+          "",
+          "如果16:45後先返到 Central，建議直接前往餐廳；唔好影響18:00約會。",
+          "",
+          "步行約15分鐘往 Anneessens。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Bruxelles-Central / Brussel-Centraal, Brussels"
+        ],
+        [
+          "18:00",
+          "四人晚餐 · Aux Armes de Bruxelles",
+          "Aux Armes de Bruxelles, Rue des Bouchers 13, Brussels",
+          "meal",
+          "Aux Armes de Bruxelles",
+          "",
+          "已約定18:00；餐廳官方地址 Rue des Bouchers 13，星期三一般12:00–22:30。晚市許多主菜超過€25（例如雞扒€26、Vol-au-vent€29）；飲品另計。17:50到達，預留至19:40，提早埋單。",
+          "",
+          "17:35–17:40離開住宿區，經 Grand Place → Rue des Bouchers，約15分鐘；若直接從 Central 出發，步行約8–12分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "20:00",
+          "The Music Village · Live Jazz",
+          "The Music Village, Rue des Pierres 50, Brussels",
+          "walk",
+          "The Music Village",
+          "",
+          "19:30開門，20:30 Hey Look at Me 現代爵士演出，非會員€22/位；官方節目已核實，門票仍待確認及購買。晚餐19:40左右結束便出發；如未買票／售罄，留在市中心自由活動。",
+          "",
+          "經 Grand Place 往 Rue des Pierres 50，步行約5–10分鐘；從餐廳向西南走。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Aux Armes de Bruxelles, Rue des Bouchers 13, Brussels"
+        ],
+        [
+          "22:30",
+          "返住宿區（散場後）",
+          "Anneessens, Brussels",
+          "walk",
+          "Anneessens area",
+          "",
+          "散場時間只係估算，按演出實際完結時間。兩間酒店方向不同，分開返住宿。",
+          "",
+          "步行約10–15分鐘；夜晚按實際情況選繁忙街道或的士。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "The Music Village, Rue des Pierres 50, Brussels"
+        ]
+      ],
+      "Anneessens, Brussels"
+    ],
+    [
+      "布魯塞爾 · 平安夜",
+      [
+        [
+          "09:30",
+          "Marolles 跳蚤市場",
+          "Place du Jeu de Balle, Brussels",
+          "walk",
+          "Place du Jeu de Balle",
+          "",
+          "官方平日9:00–14:00；24號個別檔口可能早收。找舊音響、相機、收藏物、工具同 vintage。",
+          "",
+          "向南步行約15分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "10:30",
+          "Rue Blaes／Rue Haute",
+          "Rue Blaes, Brussels",
+          "walk",
+          "Marolles vintage shops",
+          "",
+          "依次逛二手家具、工業風、特色商店。平安夜可能提早關門。",
+          "",
+          "沿市場旁 Rue Blaes 向北行，視乎興趣再行 Rue Haute。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place du Jeu de Balle, Brussels"
+        ],
+        [
+          "12:00",
+          "Sablon 午餐／咖啡",
+          "Place du Grand Sablon, Brussels",
+          "meal",
+          "Grand Sablon",
+          "",
+          "創意店、朱古力、咖啡；午餐不用逗留太久。",
+          "",
+          "沿 Rue Haute 北行經 Chapelle 往 Grand Sablon，約10–20分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Rue Blaes, Brussels"
+        ],
+        [
+          "13:30",
+          "Sewer Museum 地下工程",
+          "Sewer Museum, Porte d’Anderlecht, Brussels",
+          "walk",
+          "Sewer Museum",
+          "",
+          "24日10:00–16:00；留約1小時。大雨可能關閉地下河道，出發前查官方網站。若休息，改 MOIR／Dansaert（先查營業）。",
+          "",
+          "往西經 Anneessens 走向 Porte d’Anderlecht，約20–25分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place du Grand Sablon, Brussels"
+        ],
+        [
+          "15:30",
+          "Winter Wonders 市集",
+          "Place Sainte-Catherine, Brussels",
+          "walk",
+          "Sainte-Catherine Christmas Market",
+          "",
+          "今天12:00–18:00；不用等到16:00後才開始，早去比較安心。",
+          "",
+          "步行約20分鐘，向東北到 Bourse，再往 Sainte-Catherine。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Sewer Museum, Porte d’Anderlecht, Brussels"
+        ],
+        [
+          "18:00",
+          "平安夜晚餐（待安排）",
+          "Place de la Bourse, Brussels",
+          "meal",
+          "Bourse area",
+          "",
+          "市集18:00關，晚餐須先確認聖誕營業或訂位；如需要後備可查 Brasserie Belge（Midi）。",
+          "",
+          "步行5–10分鐘到 Bourse 餐飲區，按訂位餐廳導航。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place Sainte-Catherine, Brussels"
+        ]
+      ],
+      "Anneessens, Brussels"
+    ],
+    [
+      "布魯塞爾 · 聖誕日",
+      [
+        [
+          "10:50",
+          "前往 Brussels Midi Metro",
+          "Bruxelles-Midi / Brussel-Zuid, Brussels",
+          "walk",
+          "Brussels Midi / Zuid",
+          "",
+          "早餐後出發。地鐵6號於 Midi 往 Roi Baudouin；聖誕班次需查 STIB，預留時間。",
+          "",
+          "步行約20–25分鐘到 Midi；跟 M Metro 標誌入地鐵站，不去地面 Tram 4/10。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "11:45",
+          "抵達 Atomium／排隊",
+          "Atomium, Place de l’Atomium, Brussels",
+          "walk",
+          "Atomium",
+          "Heysel / Heizel",
+          "25日12:00–18:00，最後入場17:30；現時官方只限現場購票，頂球部分暫時關閉。先購票再排入場隊，Atomium 門票包括 Design Museum。留足2小時或以上。",
+          "",
+          "跟 Metro 6 指示",
+          "Gare du Midi / Zuidstation",
+          "STIB Metro 6",
+          "Roi Baudouin / Koning Boudewijn",
+          "Heysel / Heizel",
+          "直達",
+          "落車後跟 Atomium 指示步行約8–12分鐘去售票亭；聖誕班次待查。",
+          "Bruxelles-Midi / Brussel-Zuid, Brussels"
+        ],
+        [
+          "14:15",
+          "午餐（視排隊情況）",
+          "Atomium, Place de l’Atomium, Brussels",
+          "meal",
+          "Atomium / Heysel area",
+          "",
+          "隨 Atomium 排隊情況調整；聖誕日餐飲選擇可能少，可自備簡單小食。",
+          "",
+          "在 Heysel 一帶找已開門餐廳。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Atomium, Place de l’Atomium, Brussels"
+        ],
+        [
+          "15:00",
+          "Design Museum Brussels",
+          "Design Museum Brussels, Place de Belgique, Brussels",
+          "walk",
+          "Design Museum Brussels",
+          "",
+          "25日13:00–19:00（最後入場18:30）。Atomium 門票包括本館，不需另付€11普通成人票；保留票根。參觀現代塑膠及工業設計。",
+          "",
+          "由 Atomium 步行約5–10分鐘，跟 Design Museum 指示。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Atomium, Place de l’Atomium, Brussels"
+        ],
+        [
+          "17:15",
+          "返回市中心",
+          "Place de la Bourse, Brussels",
+          "walk",
+          "Bourse / Beurs",
+          "Gare du Midi / Zuidstation",
+          "Metro6往 Elisabeth 方向返 Midi，再步行或 Tram 4/10 北行（Midi 上車在 Rue Couverte 地面站）。若想少行路，可查 STIB 轉車方案。",
+          "",
+          "行約5–10分鐘到 Heysel / Heizel",
+          "Heysel / Heizel",
+          "STIB Metro 6",
+          "Elisabeth",
+          "Gare du Midi / Zuidstation",
+          "Midi 轉北行 Tram 4/10 往 Bourse 或步行；當日查 STIB",
+          "若搭電車到 Bourse 落；步行約20–30分鐘亦可。",
+          "Design Museum Brussels, Place de Belgique, Brussels"
+        ],
+        [
+          "18:00",
+          "聖誕市集",
+          "Place Sainte-Catherine, Brussels",
+          "walk",
+          "Sainte-Catherine",
+          "",
+          "市集今天12:00–22:00。可行市集／街頭活動。",
+          "",
+          "步行約5–10分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place de la Bourse, Brussels"
+        ],
+        [
+          "19:00",
+          "聖誕晚餐（待安排）",
+          "Place Sainte-Catherine, Brussels",
+          "meal",
+          "Sainte-Catherine dining area",
+          "",
+          "確認餐廳營業及訂位；Brasserie Belge 作後備，未預訂。",
+          "",
+          "按選定餐廳導航。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place Sainte-Catherine, Brussels"
+        ]
+      ],
+      "Anneessens, Brussels"
+    ],
+    [
+      "布魯塞爾 · 回程",
+      [
+        [
+          "10:00",
+          "Check-out／寄存行李（先問酒店）",
+          "Anneessens, Brussels",
+          "walk",
+          "Anneessens area",
+          "",
+          "先確認酒店可寄存大喼及最遲取回時間；保護私隱，實際酒店用本機導航。若不可寄存，考慮車站行李寄存並預留時間。",
+          "",
+          "住宿附近。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "10:30",
+          "市中心購物及朱古力",
+          "Galeries Royales Saint-Hubert, Brussels",
+          "walk",
+          "Galeries Royales Saint-Hubert",
+          "",
+          "沿 Grand Place 去玻璃拱廊，買手信、特色商店；個別店假期時間不同。",
+          "",
+          "向東北行約10–15分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "12:30",
+          "午餐＋最後補遊",
+          "Place de la Bourse, Brussels",
+          "meal",
+          "Bourse area",
+          "",
+          "只在市中心步行範圍活動；Winter Wonders 12:00開，不去遠程景點。",
+          "",
+          "經 Rue au Beurre 向 Bourse，約5–10分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Galeries Royales Saint-Hubert, Brussels"
+        ],
+        [
+          "15:15",
+          "返回酒店取行李",
+          "Anneessens, Brussels",
+          "walk",
+          "Anneessens area",
+          "",
+          "取回所有寄存行李、護照及車票，15:50左右離開。",
+          "",
+          "步行約10分鐘。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Place de la Bourse, Brussels"
+        ],
+        [
+          "16:25",
+          "到 Brussels Midi Eurostar 報到",
+          "Bruxelles-Midi / Brussel-Zuid, Brussels",
+          "walk",
+          "Brussels Midi / Zuid",
+          "",
+          "目標16:25到 Eurostar Channel Terminal，預留約90分鐘。Standard/Plus官方一般45–60分鐘，車票指示優先；切勿等到30分鐘閘口關閉。",
+          "",
+          "步行約20–30分鐘或叫的士；跟 Eurostar / London departures 指示。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Anneessens, Brussels"
+        ],
+        [
+          "17:56",
+          "Eurostar 返回倫敦",
+          "London St Pancras International, London, UK",
+          "walk",
+          "London St Pancras",
+          "London St Pancras International",
+          "已訂行程：Brussels Midi 17:56出發，倫敦當地19:00到達。英國接駁已安排；不用依賴 Boxing Day 停駛的 GWR、Elizabeth line 或 Heathrow Express。",
+          "",
+          "完成安檢、護照及車票查驗後到候車區",
+          "Brussels Midi Eurostar Terminal",
+          "Eurostar",
+          "London St Pancras International",
+          "London St Pancras International",
+          "直達待按車票核實",
+          "倫敦時間19:00抵達；四人同行往私人集合點。",
+          "Bruxelles-Midi / Brussel-Zuid, Brussels"
+        ],
+        [
+          "23:59",
+          "英國回程 · 朋友集合點（時間待定）",
+          "PRIVATE_MEETING_POINT",
+          "walk",
+          "Private meeting point",
+          "",
+          "由 London St Pancras 四人乘大車先返回朋友家，再自行駕車返家。時間視乎列車及路面交通，不設定虛構抵達時間。",
+          "",
+          "自行使用私人地址導航；不在公開網站顯示地址。",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "London St Pancras International, London, UK"
+        ]
+      ],
+      "Anneessens, Brussels"
+    ]
+  ],
+  "journeys": [],
+  "done": []
+}; let day=0
+</script><script src="guide.js?v=review2"></script><script>
 let selected=0,prevDay=-1
+function displayTime(item){return item[2]==='PRIVATE_MEETING_POINT'?'時間待定':item[0]}
 function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
 function moveDay(step){day=(day+step+trip.days.length)%trip.days.length;render()}
 $('start').value=trip.start||''
 $('start').onchange=()=>{trip.start=$('start').value;save()}
-function picture(node,n){
+function picture(node,n,symbol){
+ node.textContent=symbol||'';node.classList.toggle('symbol',!!symbol)
  node.style.setProperty('--x',n%6*20+'%')
  node.style.setProperty('--y',n<6?'59.3%':'96.8%')
 }
@@ -209,6 +1016,7 @@ function sceneFor([time,name,place,type]){
  return 'walk'
 }
 function showTour(city,items){
+ if(prevDay!==day||selected>=items.length)selected=0
  const scene=items.length?sceneFor(items[selected]||items[0]):'walk'
  $('view').dataset.scene=scene
  $('view').style.setProperty('--pos',{walk:'0%',meal:'49.85%',ride:'100%'}[scene])
@@ -231,12 +1039,12 @@ function showTour(city,items){
  $('details').style.display=items.length?'flex':'none'
  $('wood').textContent='未有行程'
  items.forEach(([time,name,place],i)=>{
-  const {icon=3,minutes,description,zh}=infoFor(items[i])
+  const {icon=3,minutes,description,zh,symbol}=infoFor(items[i])
   const button=el('button',route)
   button.setAttribute('aria-pressed',i===selected)
   const pic=el('div',button)
   pic.className='pic'
-  picture(pic,icon)
+  picture(pic,icon,symbol)
   el('span',button,zh)
   titles(button,items[i])
   if(zh!==name)el('small',button,name)
@@ -244,15 +1052,15 @@ function showTour(city,items){
   if(i!==selected)return
   $('wood').textContent='Next Stop'
   el('b',$('wood'),name)
-  $('wood').append(time+(items[i][9]?' 出發':' 到達'))
-  picture($('badge'),icon)
+  $('wood').append(displayTime(items[i])+' · 行程時間')
+  picture($('badge'),icon,symbol)
   $('intro').replaceChildren()
   el('b',$('intro'),zh)
   titles($('intro'),items[i])
   $('intro').append(description)
-  $('meta').textContent='◷ '+(minutes?'建議停留 · '+minutes+' 分鐘':time)
-  el('div',$('meta'),'◇ '+place)
-  $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapPlace(place))
+  $('meta').textContent='◷ '+(minutes?'建議停留 · '+minutes+' 分鐘':displayTime(items[i]))
+  el('div',$('meta'),'◇ '+(place==='PRIVATE_MEETING_POINT'?'私人集合點（不公開地址）':place))
+  $('directions').hidden=place==='PRIVATE_MEETING_POINT';$('directions').style.display=place==='PRIVATE_MEETING_POINT'?'none':''; $('directions').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapPlace(place))
   legFor(items,i)
   journeyCards(items,i)
  })
@@ -287,21 +1095,18 @@ function render(){
   if(i===day)btn.className='active'
   btn.onclick=()=>{day=i;render()}
  })
- const active=document.querySelector('.active')
+ const active=$('days').querySelector('.active')
  $('days').scrollLeft=active.offsetLeft-$('days').offsetLeft-20
  $('city').textContent=city
  $('list').replaceChildren()
  if(!items.length)el('p',$('list'),'未有行程，新增第一站。')
  items.forEach(([time,name,place],i)=>{
   const row=el('article',$('list'))
-  el('time',row,time+(items[i][9]?' 出發':''))
+  el('time',row,displayTime(items[i]))
   const info=el('div',row)
   el('b',info,name)
   titles(info,items[i])
-  const link=el('a',info,place+' ↗')
-  link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapPlace(place))
-  link.target='_blank'
-  link.rel='noopener'
+  if(place==='PRIVATE_MEETING_POINT')el('small',info,'私人地址 · 請用本機導航');else{const link=el('a',info,place+' ↗');link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapPlace(place));link.target='_blank';link.rel='noopener'}
   el('button',row,'編輯').onclick=()=>edit(i)
  })
  $('pack').replaceChildren()
@@ -373,3 +1178,4 @@ function renameDay(add=false){
 boot()
 </script>
 <script src="vault.js"></script></html>
+
