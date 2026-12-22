@@ -89,8 +89,10 @@ function trainLinks(){
  const links=$('trains')
  links.replaceChildren()
  trip.days.forEach(([,items],d)=>items.forEach((a,i)=>{
-  if(d!==day||(!a[9]&&!a[10]))return
-  const btn=el('button',links,a[0]+' · '+(a[4]||a[1]))
+  if(d!==day)return
+  const vehicle=transportScenes[sceneFor(a)]
+  if(!vehicle&&!a[9]&&!a[10])return
+  const btn=el('button',links,(vehicle?.icon||'🚉')+' '+displayTime(a)+' · '+(a[10]||a[4]||a[1])+(a[12]?' → '+a[12]:''))
   btn.onclick=()=>{
    day=d
    prevDay=d
@@ -100,7 +102,7 @@ function trainLinks(){
   }
  }))
  links.hidden=!links.childElementCount
- if(!links.hidden)links.prepend('🚆 搭車建議')
+ if(!links.hidden)links.prepend('今日交通 · 撳入睇路線')
 }
 
 function readPlan(raw){

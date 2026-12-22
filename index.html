@@ -1011,7 +1011,7 @@ let trip; try {trip=JSON.parse(localStorage.getItem('be-trip-v1'))}catch{}; if(!
   "journeys": [],
   "done": []
 }; let day=0
-</script><script src="guide.js?v=review2"></script><script>
+</script><script src="guide.js?v=christmas-car3"></script><script>
 let selected=0,prevDay=-1
 function displayTime(item){return item[2]==='PRIVATE_MEETING_POINT'?'時間待定':item[0]}
 function jump(id){$(id).scrollIntoView({behavior:'smooth'})}
@@ -1052,6 +1052,7 @@ function sceneFor(item){
  // incoming route takes precedence. A station check-in without a ride does not.
  const route=vehicleFor(item[10]||'')
  if(route)return route
+ if(item[15]==='PRIVATE_MEETING_POINT'&&/駕車|大車/.test(item[8]))return 'car'
  if(place==='PRIVATE_MEETING_POINT'&&/朋友集合點|去程|回程/.test(name))return 'car'
  // Bedtime is a destination activity, not hotel check-in, baggage collection or a short daytime stop.
  const hotelTask=/check[ -]?(?:in|out)|退房|入住|放行李|寄存|取行李|攞行李|行李寄放|換衫|換衣|luggage|baggage/i.test(name)
