@@ -26,7 +26,7 @@ demo.forEach(([,items],d)=>items.forEach((item,i)=>{
 function infoFor(item){
  const [,name,place,,english,local,summary]=item
  const base=stops.get(place)||{icon:item[9]?11:3,symbol:item[9]?'🚆':/jazz|music village/i.test(place)?'🎷':/restaurant|餐|午飯|晚飯/i.test(name+' '+place)?'🍴':/museum|博物館/i.test(name+' '+place)?'🏛️':/wintercircus/i.test(place)?'💡':/de krook/i.test(place)?'📚':/atomium/i.test(place)?'⚛️':/market|市集|bourse|sainte-catherine/i.test(name+' '+place)?'🎄':/station|車站|midi|central|pancras/i.test(name+' '+place)?'🚉':/graffiti/i.test(place)?'🎨':'📍'}
- return {...base,zh:base.zh||name,en:english||base.en||place,station:local||base.station,description:summary||base.description||'自訂行程，未填簡介。可喺編輯行程補充景點特色同活動。'}
+ return {...base,zh:base.zh||name,en:english||base.en||place,station:local||trip.fieldGuide?.local?.[place]||base.station,description:summary||base.description||'自訂行程，未填簡介。可喺編輯行程補充景點特色同活動。'}
 }
 function titles(node,item){
  const data=infoFor(item)
@@ -50,7 +50,7 @@ function legFor(items,i){
  }
  el('b',box,(previous?infoFor(previous).zh:(from==='PRIVATE_MEETING_POINT'?'私人集合點':from))+' → '+data.zh)
  if(transit){
-  el('small',box,'行程時間 '+item[0]+' · 以景點簡介所列出發／到達時間為準，非指定班次。')
+  el('small',box,'行程時間 '+displayTime(item)+' · 以景點簡介所列出發／到達時間為準，非指定班次。')
   const dl=el('dl',box)
   for(const [key,value] of [['步行去站',walkIn],['上車站',board],['路線',line],['方向／終點',direction],['落車站',exit],['轉車',transfer],['落車後',walkOut]]){
    el('dt',dl,key)
@@ -59,7 +59,7 @@ function legFor(items,i){
  }else if(custom) el('div',box,walkIn)
  else if(walk) el('div',box,'步行約 '+data.duration+' 分鐘 · '+data.walk)
  else el('div',box,'未有呢段路線資料。可喺編輯行程補充。')
- el('small',box,transit?'未核實出行日路線、假期班次及月台，請以營運商公布為準。':'建議路線未按出行日核實，步行時間只供參考。')
+ el('small',box,transit?(line==='STIB Metro 6'&&trip.start==='2026-12-22'?'已核對 12/25 計劃班表。臨時改線、月台及即時到站以現場為準。':'實際班次及月台請以車票同營運商公布為準。'):'建議路線未按出行日核實，步行時間只供參考。')
  const sourceLinks=[
  [/Eurostar|St Pancras/i,'Eurostar 報到及交通公告','https://www.eurostar.com/uk-en/travel-info/travel-updates'],
  [/SNCB/i,'SNCB 班次及車票','https://www.belgiantrain.be/en'],
@@ -117,7 +117,7 @@ function readPlan(raw){
   }
  }
  new Intl.DateTimeFormat('en',{timeZone:data.zone||'Europe/Brussels'})
- return {journeys:Array.isArray(data.journeys)?data.journeys:[],demo:!!data.demo,title:data.title||'Travel Companion',country:data.country??'Belgium',cities:data.cities||{},zone:data.zone||'Europe/Brussels',days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
+ return {fieldGuide:data.fieldGuide,journeys:Array.isArray(data.journeys)?data.journeys:[],demo:!!data.demo,title:data.title||'Travel Companion',country:data.country??'Belgium',cities:data.cities||{},zone:data.zone||'Europe/Brussels',days:data.days,start:data.start||'',season:['spring','summer','autumn','winter'].includes(data.season)?data.season:'auto',done:Array.isArray(data.done)?data.done.filter(n=>Number.isInteger(n)&&n>=0&&n<6):[],trainVersion:1,changed:true}
 }
 $('importFile').onchange=async e=>{
  const file=e.target.files[0]
@@ -183,6 +183,8 @@ async function boot(){
  }catch{
   $('notice').textContent='公開行程暫時讀取唔到，顯示本機或示例資料。'
  }
+ const requested=Number(new URLSearchParams(location.search).get('day'))
+ if(Number.isInteger(requested)&&requested>0&&requested<=trip.days.length)day=requested-1
  $('season').value=trip.season||'auto'
  $('start').value=trip.start||''
  $('railHelp').hidden=trip.country!=='Belgium'
@@ -255,3 +257,120 @@ function journeyLinks(){
  if(links.childElementCount)links.prepend(trip.demo?'全程交通 · 模擬':'全程交通')
 }
 
+
+function outside(node,text,url){
+ const a=el('a',node,text+' ↗')
+ a.href=url
+ a.target='_blank'
+ a.rel='noopener noreferrer'
+ return a
+}
+function directLink(node,place){
+ if(!place||place==='PRIVATE_MEETING_POINT')return
+ const dest=trip.fieldGuide?.places?.[place]||mapPlace(place)
+ const bar=el('div',node)
+ bar.className='spotNav'
+ outside(bar,'📍 地點','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(dest))
+ outside(bar,'由我目前位置出發','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest))
+ if(/Anneessens/.test(place))el('small',bar,'住宿區參考點，非酒店地址')
+ else if(!trip.fieldGuide?.places?.[place])el('small',bar,'地名搜尋 · 入口未核實')
+}
+function airDistance(lat,lon,[,y,x]){
+ const r=Math.PI/180
+ const a=Math.sin((y-lat)*r/2)**2+Math.cos(lat*r)*Math.cos(y*r)*Math.sin((x-lon)*r/2)**2
+ return Math.round(12742000*Math.asin(Math.min(1,Math.sqrt(a))))
+}
+function stationPicker(panel,stops){
+ if(!stops.every(s=>s.length===3&&s.slice(1).every(Number.isFinite)))return
+ const select=el('select',panel)
+ select.setAttribute('aria-label','手動選站')
+ stops.forEach(([name],i)=>el('option',select,name).value=i)
+ const gps=el('button',panel,'用 GPS 搵最近 3 站')
+ el('small',panel,'只計以上方向所列站點。定位只喺本機計算，唔儲存。直線距離，非步行距離。')
+ const result=el('div',panel)
+ result.setAttribute('aria-live','polite')
+ function link([name,y,x],distance=''){
+  outside(result,name+' '+distance+' · 步行','https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+y+','+x)
+ }
+ let request=0
+ function manual(msg=''){
+  request++
+  result.replaceChildren()
+  if(msg)el('p',result,msg)
+  link(stops[select.value])
+ }
+ select.onchange=()=>manual()
+ manual()
+ gps.onclick=()=>{
+  const id=++request
+  const fail=()=>{if(id===request)manual('未能定位。請用上面選單揀站，或直接查看站序。')}
+  result.textContent='定位中…'
+  try{
+   navigator.geolocation.getCurrentPosition(({coords:c})=>{
+    if(id!==request)return
+    result.replaceChildren()
+    el('b',result,'直線距離 · 非步行距離（定位誤差約 '+Math.round(c.accuracy)+' 米）')
+    stops.map(s=>[s,airDistance(c.latitude,c.longitude,s)]).sort((a,b)=>a[1]-b[1]).slice(0,3).forEach(([s,m])=>link(s,m+' 米'))
+   },fail,{timeout:9000,maximumAge:0,enableHighAccuracy:true})
+  }catch{fail()}
+ }
+}
+function lineGuide(){
+ const box=$('lines')
+ box.replaceChildren()
+ const city=trip.days[day][0],guide=trip.fieldGuide
+ if(!guide||!Array.isArray(guide.lines))return
+ if(city===guide.flexDay){
+  const plan=el('div',box)
+  plan.className='holiday'
+  el('b',plan,'12 月 25 日 · 瞓醒先出發，今日一個重點')
+  el('div',plan,'Atomium 12:00–18:00，17:30 截止入場。排隊太長可留廣場影九球倒影。想入室內就行約 150 米去設計館（13:00–19:00），原子球塔票已包。')
+  el('div',plan,'午餐可睇 Bruparck 有咩開門。攰就直接返去，仲有精神先行魚市場睇燈、搵嘢食。')
+  outside(plan,'原子球塔時間','https://atomium.be/atomium-opening_hours')
+  outside(plan,'套票','https://atomium.be/atomium-price')
+  outside(plan,'設計館','https://designmuseum.brussels/en/visit-prices/')
+  outside(plan,'市集','https://www.plaisirsdhiver.be/en/practical-info/')
+ }
+ const lines=guide.lines.filter(l=>l.days.includes(city))
+ if(!lines.length)return
+ el('h3',box,'交通主線 · 揀方向睇站序')
+ if(trip.start!=='2026-12-22')el('b',box,'日期已改，以下只適用原定 2026 年 12 月 22–26 日。')
+ el('small',box,'當地計劃時間，非即時到站。突發改線及停駛未確認，請對照現場電子牌。站表載入後可離線睇，地圖導航需連線。')
+ for(const l of lines){
+  const card=el('details',box)
+  el('summary',card,l.name)
+  el('div',card,l.note)
+  el('p',card,'車票 · '+l.fare)
+  for(const [direction,description,stations] of l.dirs){
+   const sub=el('details',card)
+   el('summary',sub,direction)
+   el('p',sub,description)
+   el('div',sub,stations.map(([s])=>s).join(' → ')).className='sequence'
+   if(stations.length>2){
+    const diagram=el('div',sub)
+    diagram.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:8px 0'
+    el('small',diagram,'站點示意 · 按營運商 GTFS 繪製，非官方地圖')
+    const canvas=el('canvas',diagram)
+    canvas.width=540;canvas.height=300
+    canvas.style.cssText='width:100%;max-width:390px;background:#fffaf2;border-radius:12px'
+    const ctx=canvas.getContext('2d'),xs=stations.map(s=>s[2]*.63),ys=stations.map(s=>s[1])
+    const left=Math.min(...xs),top=Math.max(...ys)
+    const scale=Math.min(450/(Math.max(...xs)-left),226/(top-Math.min(...ys)))
+    const pts=xs.map((x,i)=>[45+(x-left)*scale,37+(top-ys[i])*scale])
+    ctx.strokeStyle='#28594e';ctx.lineWidth=5;ctx.beginPath()
+    for(const pt of pts)ctx.lineTo(...pt)
+    ctx.stroke()
+    ctx.font='bold 18px sans-serif';ctx.textAlign='center'
+    pts.forEach(([x,y],i)=>{
+     ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fillStyle=i===0||i===pts.length-1?'#ab461e':'#28594e';ctx.fill()
+     if(!i||i===pts.length-1)ctx.fillText(i?'終點':'起點',x,y>150?y+24:y-13)
+    })
+   }
+   stationPicker(sub,stations)
+  }
+  const urls={3675:'https://www.stib-mivb.be/',3689:'https://assets.ctfassets.net/',3677:'https://www.belgiantrain.be/',0:'https://www.b-europe.com/'}
+  if(urls[l.source]&&l.url.startsWith(urls[l.source]))outside(card,[3675,0].includes(l.source)?'官方交通資訊 · 路線圖未確認':'官方路線圖',l.url)
+  if(l.source===3675)outside(card,'Atomium 官方交通指引','https://atomium.be/atomium-access')
+  if([3675,3689,3677].includes(l.source))outside(card,'班表來源 · GTFS','https://mobilitydatabase.org/feeds/mdb-'+l.source)
+ }
+}

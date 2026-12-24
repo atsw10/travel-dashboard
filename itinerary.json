@@ -212,9 +212,9 @@
           "只參觀公共 Arena（舊馬戲團／車房活化）；23號特別營業時間仍待確認，官網目前只公布至20號。若未開就先去 De Krook。",
           "",
           "出站跟 Tram 指示；12月工程下往市中心 T1 在2號月台（現場再確認）",
-          "Gent Sint-Pietersstation",
+          "Gent Sint-Pietersstation perron 2",
           "De Lijn T1",
-          "Stelplaats Gentbrugge（經 Kouter、Zuid；勿跟舊 Evergem 指示）",
+          "Gentbrugge Stelplaats（經 Vogelmarkt、Zuid）",
           "Vogelmarkt",
           "直達；用 De Lijn App 核對",
           "落車行向 Lammerstraat 13，約5–10分鐘。",
@@ -304,8 +304,8 @@
           "行約10–15分鐘到 Koophandelsplein／Vogelmarkt 的 T1 站，查實際站牌",
           "Koophandelsplein 或 Vogelmarkt",
           "De Lijn T1",
-          "Flanders Expo（確認停 Gent Sint-Pietersstation）",
-          "Gent Sint-Pietersstation",
+          "Sint-Denijs-Westrem Flanders Expo",
+          "Gent Sint-Pietersstation perron 1",
           "直達，若改道以 De Lijn App 為準",
           "跟 Treinen / Trains 進站，檢查 Brussels 停站及月台。",
           "Werregarenstraat, Ghent"
@@ -522,12 +522,12 @@
       [
         [
           "10:50",
-          "前往 Brussels Midi Metro",
+          "彈性出門 · 布魯塞爾南站",
           "Bruxelles-Midi / Brussel-Zuid, Brussels",
           "walk",
           "Brussels Midi / Zuid",
           "",
-          "早餐後出發。地鐵6號於 Midi 往 Roi Baudouin；聖誕班次需查 STIB，預留時間。",
+          "食完早餐先決定幾點出門。由住宿區預留約 20–25 分鐘步行到 Midi，入地鐵 M，搭 6 號線往 Roi Baudouin。",
           "",
           "步行約20–25分鐘到 Midi；跟 M Metro 標誌入地鐵站，不去地面 Tram 4/10。",
           "",
@@ -540,12 +540,12 @@
         ],
         [
           "11:45",
-          "抵達 Atomium／排隊",
+          "核心 · 原子球塔 Atomium",
           "Atomium, Place de l’Atomium, Brussels",
           "walk",
           "Atomium",
           "Heysel / Heizel",
-          "25日12:00–18:00，最後入場17:30；現時官方只限現場購票，頂球部分暫時關閉。先購票再排入場隊，Atomium 門票包括 Design Museum。留足2小時或以上。",
+          "12 月 25 日 12:00–18:00，最後入場 17:30。現場售票，預留約兩小時連排隊。頂球開放範圍以現場為準。門票已包設計館，保留票根。",
           "",
           "跟 Metro 6 指示",
           "Gare du Midi / Zuidstation",
@@ -553,17 +553,17 @@
           "Roi Baudouin / Koning Boudewijn",
           "Heysel / Heizel",
           "直達",
-          "落車後跟 Atomium 指示步行約8–12分鐘去售票亭；聖誕班次待查。",
+          "跟 Atomium 指示步行約 8–12 分鐘去售票亭。12/25 計劃班次見交通主線，臨時異動待確認。",
           "Bruxelles-Midi / Brussel-Zuid, Brussels"
         ],
         [
           "14:15",
-          "午餐（視排隊情況）",
+          "彈性午餐 · Heysel",
           "Atomium, Place de l’Atomium, Brussels",
           "meal",
           "Atomium / Heysel area",
           "",
-          "隨 Atomium 排隊情況調整；聖誕日餐飲選擇可能少，可自備簡單小食。",
+          "按排隊情況先食或後食。可到附近 Bruparck 一帶睇餐牌，聖誕營業未確認，帶小食較穩陣。",
           "",
           "在 Heysel 一帶找已開門餐廳。",
           "",
@@ -576,7 +576,7 @@
         ],
         [
           "15:00",
-          "Design Museum Brussels",
+          "可選 · Design Museum Brussels",
           "Design Museum Brussels, Place de Belgique, Brussels",
           "walk",
           "Design Museum Brussels",
@@ -594,30 +594,30 @@
         ],
         [
           "17:15",
-          "返回市中心",
+          "彈性回程 · Heysel → Midi → Bourse",
           "Place de la Bourse, Brussels",
           "walk",
           "Bourse / Beurs",
           "Gare du Midi / Zuidstation",
-          "Metro6往 Elisabeth 方向返 Midi，再步行或 Tram 4/10 北行（Midi 上車在 Rue Couverte 地面站）。若想少行路，可查 STIB 轉車方案。",
+          "攰就由原子球塔直接行返 Heysel，搭 6 號線往 Elisabeth，Midi 落。返住宿區可行路，想去市中心先轉 4 或 10 號電車。",
           "",
-          "行約5–10分鐘到 Heysel / Heizel",
+          "由設計館或原子球塔跟 M 標誌行約 8–12 分鐘返 Heysel。",
           "Heysel / Heizel",
           "STIB Metro 6",
           "Elisabeth",
           "Gare du Midi / Zuidstation",
-          "Midi 轉北行 Tram 4/10 往 Bourse 或步行；當日查 STIB",
+          "Midi 可步行，或跟地面 Tram 標誌轉 4 往 Gare du Nord／10 往 Hôpital Militaire，確認經 Bourse。",
           "若搭電車到 Bourse 落；步行約20–30分鐘亦可。",
           "Design Museum Brussels, Place de Belgique, Brussels"
         ],
         [
           "18:00",
-          "聖誕市集",
+          "可選 · 聖凱瑟琳聖誕市集",
           "Place Sainte-Catherine, Brussels",
           "walk",
           "Sainte-Catherine",
           "",
-          "市集今天12:00–22:00。可行市集／街頭活動。",
+          "官方市集時段 12:00–22:00，個別攤位另計。可沿魚市場散步，凍就提早返住宿區。",
           "",
           "步行約5–10分鐘。",
           "",
@@ -630,7 +630,7 @@
         ],
         [
           "19:00",
-          "聖誕晚餐（待安排）",
+          "可選 · 晚餐（未訂）",
           "Place Sainte-Catherine, Brussels",
           "meal",
           "Sainte-Catherine dining area",
@@ -783,6 +783,630 @@
     ]
   ],
   "journeys": [],
-  "done": []
+  "done": [],
+  "fieldGuide": {
+    "lines": [
+      {
+        "name": "Metro 6 · 原子球塔",
+        "days": [
+          "布魯塞爾 · 聖誕日"
+        ],
+        "note": "12/25 非環線 · 兩程直達約 18 分鐘。Midi 入 M 地鐵，去程下一站 Clemenceau。Heysel 出站跟 Atomium 指示，回程下一站 Houba-Brugmann。",
+        "fare": "STIB 市區票適用地鐵及電車，轉車再拍卡。有效期按原票，唔假設包跨城火車。",
+        "url": "https://www.stib-mivb.be/",
+        "dirs": [
+          [
+            "去 Heysel / Heizel · 往 Roi Baudouin / Koning Boudewijn",
+            "Midi 計劃開出 11:37、11:45、11:53、12:01、12:09（約每 8 分鐘）。",
+            [
+              [
+                "GARE DU MIDI",
+                50.83627,
+                4.338166
+              ],
+              [
+                "CLEMENCEAU",
+                50.84082,
+                4.331202
+              ],
+              [
+                "DELACROIX",
+                50.845158,
+                4.324324
+              ],
+              [
+                "GARE DE L'OUEST",
+                50.849014,
+                4.32149
+              ],
+              [
+                "BEEKKANT",
+                50.853428,
+                4.322773
+              ],
+              [
+                "OSSEGHEM",
+                50.857115,
+                4.325218
+              ],
+              [
+                "SIMONIS",
+                50.863645,
+                4.330848
+              ],
+              [
+                "BELGICA",
+                50.868525,
+                4.33685
+              ],
+              [
+                "PANNENHUIS",
+                50.873666,
+                4.343031
+              ],
+              [
+                "BOCKSTAEL",
+                50.879149,
+                4.347845
+              ],
+              [
+                "STUYVENBERGH",
+                50.885588,
+                4.342629
+              ],
+              [
+                "HOUBA-BRUGMANN",
+                50.889549,
+                4.337629
+              ],
+              [
+                "HEYSEL",
+                50.897076,
+                4.335408
+              ]
+            ]
+          ],
+          [
+            "返 Midi / Zuidstation · 往 Elisabeth",
+            "Heysel 計劃開出 16:39、16:49、16:59、17:09、17:19、17:29。到 Midi 可步行或轉 4 / 10。",
+            [
+              [
+                "HEYSEL",
+                50.897198,
+                4.335515
+              ],
+              [
+                "HOUBA-BRUGMANN",
+                50.8896,
+                4.337736
+              ],
+              [
+                "STUYVENBERGH",
+                50.88564,
+                4.342738
+              ],
+              [
+                "BOCKSTAEL",
+                50.879152,
+                4.347993
+              ],
+              [
+                "PANNENHUIS",
+                50.873614,
+                4.343137
+              ],
+              [
+                "BELGICA",
+                50.868474,
+                4.336964
+              ],
+              [
+                "SIMONIS",
+                50.86312,
+                4.330479
+              ],
+              [
+                "OSSEGHEM",
+                50.85685,
+                4.325246
+              ],
+              [
+                "BEEKKANT",
+                50.85335,
+                4.323113
+              ],
+              [
+                "GARE DE L'OUEST",
+                50.848922,
+                4.321442
+              ],
+              [
+                "DELACROIX",
+                50.844982,
+                4.324744
+              ],
+              [
+                "CLEMENCEAU",
+                50.84069,
+                4.331467
+              ],
+              [
+                "GARE DU MIDI",
+                50.836258,
+                4.33847
+              ]
+            ]
+          ]
+        ],
+        "source": 3675
+      },
+      {
+        "name": "Tram 4 · 市中心（可選）",
+        "days": [
+          "布魯塞爾 · 聖誕日"
+        ],
+        "note": "12/25 非環線 · 4 號分段運行，唔好用 Porte de Hal 段。跟地面 Tram 指示，認住下一站 Lemonnier。Anneessens 近住宿區，Bourse / Beurs 近市集。",
+        "fare": "STIB 市區票適用地鐵及電車，轉車再拍卡。有效期按原票，唔假設包跨城火車。",
+        "url": "https://www.stib-mivb.be/",
+        "dirs": [
+          [
+            "往 Gare du Nord / Noordstation",
+            "Midi 計劃開出 17:04、17:14、17:24。直達 Bourse，約 4 分鐘。",
+            [
+              [
+                "GARE DU MIDI",
+                50.836811,
+                4.337407
+              ],
+              [
+                "LEMONNIER",
+                50.84036,
+                4.341377
+              ],
+              [
+                "ANNEESSENS",
+                50.84447,
+                4.345702
+              ],
+              [
+                "BOURSE",
+                50.848072,
+                4.349439
+              ]
+            ]
+          ]
+        ],
+        "source": 3675
+      },
+      {
+        "name": "Tram 10 · 市中心（可選）",
+        "days": [
+          "布魯塞爾 · 聖誕日"
+        ],
+        "note": "12/25 非環線 · 10 號北行由 Midi 起。跟地面 Tram 指示，認住下一站 Lemonnier。Anneessens 近住宿區，Bourse / Beurs 近市集。",
+        "fare": "STIB 市區票適用地鐵及電車，轉車再拍卡。有效期按原票，唔假設包跨城火車。",
+        "url": "https://www.stib-mivb.be/",
+        "dirs": [
+          [
+            "往 Hôpital Militaire / Militair Hospitaal",
+            "Midi 計劃開出 17:09、17:19、17:29。直達 Bourse，約 4 分鐘。",
+            [
+              [
+                "GARE DU MIDI",
+                50.836811,
+                4.337407
+              ],
+              [
+                "LEMONNIER",
+                50.84036,
+                4.341377
+              ],
+              [
+                "ANNEESSENS",
+                50.84447,
+                4.345702
+              ],
+              [
+                "BOURSE",
+                50.848072,
+                4.349439
+              ]
+            ]
+          ]
+        ],
+        "source": 3675
+      },
+      {
+        "name": "De Lijn T1 · 根特",
+        "days": [
+          "根特＋布魯塞爾晚餐"
+        ],
+        "note": "12/23 雙向非環線 · 只列兩個完整方向，短程車要核對目的站。Vogelmarkt 近 Wintercircus，Koophandelsplein 可行去市中心。",
+        "fare": "De Lijn 電車票按原票有效期使用，唔假設包 SNCB 或 STIB。",
+        "url": "https://assets.ctfassets.net/32fmeyn9t08i/5I43q7nQwyN5s49efZ5MzI/23e54156424541e345ed77b296c098c1/A1_tramnet_Gent_140926tot0527.pdf",
+        "dirs": [
+          [
+            "去 Vogelmarkt · Gentbrugge Stelplaats",
+            "Gent Sint-Pietersstation perron 2 上，直達 Vogelmarkt，未到 Zuid 就落。",
+            [
+              [
+                "Sint-Denijs-Westrem P+R Flanders Expo",
+                51.02478,
+                3.69271
+              ],
+              [
+                "Gent M. Middelares - Maalte",
+                51.02288,
+                3.69899
+              ],
+              [
+                "Gent Maaltebruggestraat",
+                51.02474,
+                3.70646
+              ],
+              [
+                "Gent Flamingostraat",
+                51.0281,
+                3.70809
+              ],
+              [
+                "Gent Tuinwijklaan",
+                51.0315,
+                3.70693
+              ],
+              [
+                "Gent Sint-Pietersstation perron 2",
+                51.03696,
+                3.70944
+              ],
+              [
+                "Gent Meersstraat",
+                51.03857,
+                3.71064
+              ],
+              [
+                "Gent Koning Albertbrug",
+                51.04279,
+                3.71108
+              ],
+              [
+                "Gent Bernard Spaelaan",
+                51.04797,
+                3.70972
+              ],
+              [
+                "Gent Rozemarijnbrug",
+                51.05004,
+                3.70975
+              ],
+              [
+                "Gent Galgenberg",
+                51.05066,
+                3.71347
+              ],
+              [
+                "Gent Oude Houtlei",
+                51.05028,
+                3.71772
+              ],
+              [
+                "Gent Koophandelsplein (Zonnestraat)",
+                51.05036,
+                3.72199
+              ],
+              [
+                "Gent Vogelmarkt",
+                51.05051,
+                3.72604
+              ],
+              [
+                "Gent Lippensplein",
+                51.04975,
+                3.73045
+              ],
+              [
+                "Gent Zuid perron 2",
+                51.04813,
+                3.73157
+              ],
+              [
+                "Gent Vijfwindgatenstraat",
+                51.04453,
+                3.73358
+              ],
+              [
+                "Gent Keizerpoort (Brusselsepoortstraat)",
+                51.04255,
+                3.73828
+              ],
+              [
+                "Ledeberg Van Lokerenstraat",
+                51.03963,
+                3.74485
+              ],
+              [
+                "Gentbrugge Stelplaats",
+                51.03732,
+                3.74949
+              ]
+            ]
+          ],
+          [
+            "返車站 · Sint-Denijs-Westrem Flanders Expo",
+            "Vogelmarkt 或 Koophandelsplein 上，Gent Sint-Pietersstation perron 1 落，轉 SNCB。",
+            [
+              [
+                "Gentbrugge Stelplaats",
+                51.03722,
+                3.74975
+              ],
+              [
+                "Ledeberg Van Lokerenstraat",
+                51.04009,
+                3.74408
+              ],
+              [
+                "Gent Keizerpoort (Brusselsepoortstraat)",
+                51.04271,
+                3.73808
+              ],
+              [
+                "Gent Vijfwindgatenstraat",
+                51.04466,
+                3.73365
+              ],
+              [
+                "Gent Zuid perron 1",
+                51.04823,
+                3.73161
+              ],
+              [
+                "Gent Lippensplein",
+                51.05023,
+                3.72945
+              ],
+              [
+                "Gent Vogelmarkt",
+                51.05061,
+                3.72643
+              ],
+              [
+                "Gent Koophandelsplein (Zonnestraat)",
+                51.05048,
+                3.72155
+              ],
+              [
+                "Gent Oude Houtlei",
+                51.05008,
+                3.71676
+              ],
+              [
+                "Gent Galgenberg",
+                51.05075,
+                3.71343
+              ],
+              [
+                "Gent Rozemarijnbrug",
+                51.04987,
+                3.70968
+              ],
+              [
+                "Gent Bernard Spaelaan",
+                51.04788,
+                3.70969
+              ],
+              [
+                "Gent Koning Albertbrug",
+                51.04283,
+                3.71105
+              ],
+              [
+                "Gent Meersstraat",
+                51.03855,
+                3.7105
+              ],
+              [
+                "Gent Sint-Pietersstation perron 1",
+                51.03707,
+                3.70878
+              ],
+              [
+                "Gent Tuinwijklaan",
+                51.03149,
+                3.70675
+              ],
+              [
+                "Gent Flamingostraat",
+                51.02797,
+                3.70812
+              ],
+              [
+                "Gent Maaltebruggestraat",
+                51.02476,
+                3.70639
+              ],
+              [
+                "Gent M. Middelares - Maalte",
+                51.02296,
+                3.69868
+              ],
+              [
+                "Sint-Denijs-Westrem P+R Flanders Expo",
+                51.024788,
+                3.692716
+              ]
+            ]
+          ]
+        ],
+        "source": 3689
+      },
+      {
+        "name": "SNCB IC · 根特來回",
+        "days": [
+          "根特＋布魯塞爾晚餐"
+        ],
+        "note": "12/23 非環線 · 所列直達班次途經 Midi，唔使轉車。其他 IC 停站可不同。Gand-Saint-Pierre 即 Gent-Sint-Pieters，Bruxelles-Central 即 Brussel-Centraal，近大廣場。",
+        "fare": "按原有 SNCB 車票日期、區間及車等，未確認包含市內電車。",
+        "url": "https://www.belgiantrain.be/en/travel-info/prepare-for-your-journey/leaflets/global-map-train-belgium",
+        "dirs": [
+          [
+            "去 Gent-Sint-Pieters · Courtrai / Kortrijk",
+            "Central 09:28 → Gent 10:09，計劃班次示例。",
+            [
+              [
+                "Bruxelles-Central",
+                50.8455232457789,
+                4.356593584688371
+              ],
+              [
+                "Bruxelles-Midi",
+                50.83583036809555,
+                4.335728678738768
+              ],
+              [
+                "Gand-Saint-Pierre",
+                51.03511733473635,
+                3.7100289070941614
+              ]
+            ]
+          ],
+          [
+            "返 Bruxelles-Central · Eupen",
+            "Gent 15:26 → Central 16:01，計劃班次示例。",
+            [
+              [
+                "Gand-Saint-Pierre",
+                51.035200085961925,
+                3.710451766645606
+              ],
+              [
+                "Bruxelles-Midi",
+                50.83578164191049,
+                4.336256603493418
+              ],
+              [
+                "Bruxelles-Central",
+                50.8453191482504,
+                4.356717775938542
+              ]
+            ]
+          ]
+        ],
+        "source": 3677
+      },
+      {
+        "name": "Eurostar · 英比直達",
+        "days": [
+          "布魯塞爾 · 抵達"
+        ],
+        "note": "非環線 · 跟 Eurostar / Channel Terminal 指示報到，直達毋須轉車。只列上下車站，中途站未確認。",
+        "fare": "只按已訂日期、班次及區間。兩地時間相差一小時，市內接駁按原票條款。",
+        "url": "https://www.b-europe.com/EN/Trains/Eurostar",
+        "dirs": [
+          [
+            "往 Bruxelles-Midi / Brussel-Zuid",
+            "13:04 英國出發",
+            [
+              [
+                "London St Pancras International"
+              ],
+              [
+                "Bruxelles-Midi / Brussel-Zuid"
+              ]
+            ]
+          ]
+        ],
+        "source": 0
+      },
+      {
+        "name": "Eurostar · 英比直達",
+        "days": [
+          "布魯塞爾 · 回程"
+        ],
+        "note": "非環線 · 跟 Eurostar / Channel Terminal 指示報到，直達毋須轉車。只列上下車站，中途站未確認。",
+        "fare": "只按已訂日期、班次及區間。兩地時間相差一小時，市內接駁按原票條款。",
+        "url": "https://www.b-europe.com/EN/Trains/Eurostar",
+        "dirs": [
+          [
+            "往 London St Pancras International",
+            "16:25 報到 · 17:56 比利時出發",
+            [
+              [
+                "Bruxelles-Midi / Brussel-Zuid"
+              ],
+              [
+                "London St Pancras International"
+              ]
+            ]
+          ]
+        ],
+        "source": 0
+      }
+    ],
+    "places": {
+      "Atomium, Place de l’Atomium, Brussels": "Place de l’Atomium 1, 1020 Bruxelles, Belgique",
+      "Design Museum Brussels, Place de Belgique, Brussels": "Place de Belgique 20, 1020 Bruxelles, Belgique",
+      "Bruxelles-Midi / Brussel-Zuid, Brussels": "50.83571,4.33653",
+      "Bruxelles-Central / Brussel-Centraal, Brussels": "50.845655,4.356804",
+      "Gent-Sint-Pieters station, Ghent": "51.035898,3.710673",
+      "Anneessens, Brussels": "50.84447,4.345702",
+      "Wintercircus, Lammerstraat 13, Ghent": "Lammerstraat 13, 9000 Gent, Belgium",
+      "De Krook, Miriam Makebaplein 1, Ghent": "Miriam Makebaplein 1, 9000 Gent, Belgium",
+      "Design Museum Gent, Drabstraat 10, Ghent": "Drabstraat 10, 9000 Gent, Belgium",
+      "Aux Armes de Bruxelles, Rue des Bouchers 13, Brussels": "Beenhouwersstraat 13, 1000 Brussel, Belgium",
+      "The Music Village, Rue des Pierres 50, Brussels": "Rue des Pierres 50, 1000 Bruxelles, Belgium",
+      "Sewer Museum, Porte d’Anderlecht, Brussels": "Musée des Égouts, Porte d’Anderlecht, 1000 Bruxelles, Belgium",
+      "Place de la Bourse, Brussels": "50.848072,4.349439"
+    },
+    "tips": {
+      "London St Pancras International, London, UK": "聖潘克拉斯國際站｜維多利亞時代嘅紅磚尖塔後面，係一整跨藍色鋼拱頂。過安檢前若有時間，可望吓大鐘同月台上方嘅長拱。",
+      "Bruxelles-Midi / Brussel-Zuid, Brussels": "布魯塞爾南站｜法文 Midi 同荷文 Zuid 指同一站。大堂連接國際列車同市區地鐵，先搵 M 標誌，唔好跟錯月台號碼。",
+      "Anneessens, Brussels": "安內森廣場｜廣場曾經係舊貨市場，中央雕像紀念工匠領袖 Anneessens。可沿 Boulevard Maurice Lemonnier 行向交易所。此處只係住宿區參考點。",
+      "Grand Place, Brussels": "布魯塞爾大廣場｜1695 年炮轟後，商會重建咗一排排金飾山牆。試搵屋頂嘅天鵝同市政廳偏離中央嘅尖塔，再行入附近拱廊。",
+      "Place de la Bourse, Brussels": "交易所廣場｜昔日證券交易所嘅石獅守住長樓梯，抬頭睇三角楣上嘅雕像。沿步行街行去 De Brouckère，可以比較新舊立面。",
+      "Place Sainte-Catherine, Brussels": "聖凱瑟琳廣場｜長方形水池保留咗舊港口水道嘅輪廓。由教堂行向 Quai aux Briques，睇攤檔燈光映落水面。",
+      "Bruxelles-Central / Brussel-Centraal, Brussels": "布魯塞爾中央站｜站房由 Victor Horta 參與設計，彎曲外牆順住街道延伸。由 Carrefour de l’Europe 出口可行去大廣場。",
+      "Gent-Sint-Pieters station, Ghent": "根特聖彼得站｜為 1913 年世界博覽會而建，留意鐘樓同站前廣場嘅電車軌。出站認 Gent Sint-Pietersstation 站牌。",
+      "Wintercircus, Lammerstraat 13, Ghent": "冬季馬戲團｜舊馬戲場後來做過汽車維修場，如今變成科技創業中心。若開放，望吓環形看台同中央天井，再行去河邊圖書館。",
+      "De Krook, Miriam Makebaplein 1, Ghent": "德克魯克圖書館｜層層伸出嘅水平露台順住河彎轉向。過橋回望，最容易睇清楚深色立面點樣堆疊。",
+      "Korenmarkt, Ghent": "穀物廣場｜昔日穀物交易區聚集咗尖塔同商人屋。沿聖尼古拉教堂外牆行上聖米迦勒橋，可望返根特三塔。",
+      "Design Museum Gent, Drabstraat 10, Ghent": "根特設計博物館｜舊宅門面同新展館展示兩個年代嘅設計。若未開放，沿 Jan Breydelstraat 落河邊睇香草河岸山牆。",
+      "Werregarenstraat, Ghent": "塗鴉巷｜牆上作品不斷被新畫覆蓋，留意轉角疊起嘅油漆層同簽名。穿過小巷可行去市政廳。",
+      "Aux Armes de Bruxelles, Rue des Bouchers 13, Brussels": "布魯塞爾老餐館｜屠夫街一帶保留咗老城窄巷同密集招牌。入座可留意傳統銅器同餐牌上嘅比利時菜，飯後行去拱廊。",
+      "The Music Village, Rue des Pierres 50, Brussels": "爵士樂會所｜小場地可以近距離睇樂手用眼神提示轉段。開場前可到附近大廣場欣賞夜景。",
+      "Place du Jeu de Balle, Brussels": "舊貨市場｜呢個 Marolles 廣場由十九世紀起就賣二手貨。留意箱底嘅舊明信片、銀器同黑膠，再行入 Rue Blaes。",
+      "Rue Blaes, Brussels": "布萊斯街｜舊家具、古董燈同復古招牌串起工人區嘅生活史。轉入平行嘅 Rue Haute 比較兩邊小店。",
+      "Place du Grand Sablon, Brussels": "大薩布隆廣場｜舊時嘅沙地變成古董同朱古力店集中地。望吓哥德式教堂嘅尖窗，再行去 Petit Sablon 睇工匠小雕像。",
+      "Sewer Museum, Porte d’Anderlecht, Brussels": "下水道博物館｜城門亭下面係布魯塞爾地下水道。開放時可睇磚拱同被覆蓋嘅塞訥河，留意現場安全指示。",
+      "Atomium, Place de l’Atomium, Brussels": "原子球塔｜1958 年世博會將鐵晶體放大成九個銀球。行到廣場側邊，睇斜管點樣連住八個角同中心，再搵球面上倒映嘅人影。",
+      "Design Museum Brussels, Place de Belgique, Brussels": "布魯塞爾設計博物館｜由戰後塑膠家具睇工業設計點樣改變日常生活。留意一體成形嘅椅背同鮮色透明物料，出館可行返原子球塔影相。",
+      "Galeries Royales Saint-Hubert, Brussels": "聖休伯特皇家拱廊｜1847 年開幕嘅玻璃頂商場將雨天街道變成室內散步廊。抬頭睇一節節拱頂，再沿 Galerie de la Reine 睇朱古力櫥窗。"
+    },
+    "local": {
+      "Bruxelles-Midi / Brussel-Zuid, Brussels": "Gare du Midi / Zuidstation",
+      "Atomium, Place de l’Atomium, Brussels": "Heysel / Heizel",
+      "Design Museum Brussels, Place de Belgique, Brussels": "Heysel / Heizel",
+      "Place de la Bourse, Brussels": "Bourse / Beurs",
+      "Place Sainte-Catherine, Brussels": "Sainte-Catherine / Sint-Katelijne",
+      "Anneessens, Brussels": "Anneessens",
+      "Grand Place, Brussels": "Grand-Place / Grote Markt",
+      "De Krook, Miriam Makebaplein 1, Ghent": "Miriam Makebaplein",
+      "Korenmarkt, Ghent": "Korenmarkt",
+      "Werregarenstraat, Ghent": "Werregarenstraat",
+      "Place du Jeu de Balle, Brussels": "Place du Jeu de Balle / Vossenplein",
+      "Rue Blaes, Brussels": "Rue Blaes / Blaesstraat",
+      "Place du Grand Sablon, Brussels": "Grand Sablon / Grote Zavel",
+      "Sewer Museum, Porte d’Anderlecht, Brussels": "Porte d’Anderlecht / Anderlechtsepoort"
+    },
+    "flexDay": "布魯塞爾 · 聖誕日",
+    "schedule": {
+      "彈性出門 · 布魯塞爾南站": "彈性時間",
+      "核心 · 原子球塔 Atomium": "12:00 起",
+      "彈性午餐 · Heysel": "彈性時間",
+      "可選 · Design Museum Brussels": "可選",
+      "彈性回程 · Heysel → Midi → Bourse": "彈性時間",
+      "可選 · 聖凱瑟琳聖誕市集": "可選",
+      "可選 · 晚餐（未訂）": "可選"
+    }
+  }
 }
-
